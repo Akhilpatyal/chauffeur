@@ -68,6 +68,7 @@ const NOT_RUNNING_YET = (headline, note) => ({
 const ENTRIES = {
   /* ---- Running now ---- */
   'bir-billing': { state: OPEN },
+  'bir-billing-trek': { state: OPEN },
 
   /* ---- Himachal, but not yet selling ----
    * These were open while "Himachal places are open" was the rule. The

@@ -2,7 +2,7 @@ import React from 'react';
 import { Check } from 'lucide-react';
 import { included } from '../../data/journeyDetail';
 
-export default function IncludedCard() {
+export default function IncludedCard({ items = included }) {
   return (
     <section
       aria-labelledby="journey-included-heading"
@@ -16,7 +16,7 @@ export default function IncludedCard() {
       </h3>
 
       <ul className="mt-4 space-y-2.5">
-        {included.map((item) => (
+        {items.map((item) => (
           <li key={item} className="flex items-start gap-2.5">
             <Check
               aria-hidden="true"

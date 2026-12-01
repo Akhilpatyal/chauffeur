@@ -263,7 +263,7 @@ export default function App() {
         {/* 4. FULL-WIDTH COVER: Journey of the Season (Spiti Valley) */}
         {/* "View the Journey" goes to the trip, not to an anchor further up
             the same page. */}
-        <CampaignBanner onExploreDeals={() => navigateTo('/destinations/bir-billing')} />
+        <CampaignBanner onExploreDeals={() => navigateTo('/journeys/bir-billing-trek')} />
 
         {/* 5. IVORY DESTINATIONS: Terrain Atlas Asymmetric Mosaic */}
         <WhereToDisappear

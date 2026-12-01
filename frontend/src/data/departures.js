@@ -22,6 +22,12 @@ const CADENCE_DAYS = { weekly: 7, fortnightly: 14, monthly: 28 };
  * night so travellers only spend one day of leave.
  */
 export const departureSchedules = {
+  'bir-billing-trek': {
+    cadence: 'weekly',
+    weekday: 5,
+    seasonMonths: [3, 4, 5, 6, 9, 10, 11, 12],
+    note: 'Runs weekly from March to June and September to December for both solo joiners and groups. Paused during peak monsoon (July–August).',
+  },
   'spiti-circuit': {
     cadence: 'fortnightly',
     weekday: 6,

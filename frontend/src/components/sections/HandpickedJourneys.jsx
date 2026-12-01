@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight, Clock3, Flag, Mountain, Sparkles, Star, Users } from 'lucide-react';
 import { journeys } from '../../data/journeys';
 import { responsiveImage } from '../../lib/images';
@@ -22,7 +22,7 @@ import { navigateTo } from '../../router';
  * desk supplies an itinerary it becomes a journey and these point there.
  */
 const BIR = {
-  href: '/destinations/bir-billing',
+  href: '/journeys/bir-billing-trek',
   image: '/img/banner2-1600.webp',
   secondaryImage: '/img/banner3-1600.webp',
 };
@@ -76,7 +76,7 @@ function FeaturedJourneyCard({ onClick }) {
       </span>
       <span className="absolute bottom-6 left-6 right-6 text-white">
         <span className="font-display text-4xl leading-none sm:text-5xl">The Bir Billing Escape</span>
-        <span className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/90"><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5 text-[#d8b56a]" />3 Days</span><span className="inline-flex items-center gap-1"><Mountain className="h-3.5 w-3.5 text-[#d8b56a]" />Mountain Escape</span><span className="inline-flex items-center gap-1"><Users className="h-3.5 w-3.5 text-[#d8b56a]" />Small Group</span></span>
+        <span className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/90"><span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5 text-[#d8b56a]" />3 Days</span><span className="inline-flex items-center gap-1"><Mountain className="h-3.5 w-3.5 text-[#d8b56a]" />Mountain Trek</span><span className="inline-flex items-center gap-1"><Users className="h-3.5 w-3.5 text-[#d8b56a]" />Solo &amp; Group</span></span>
         <span className="my-4 block h-px bg-white/25" />
         <span className="flex items-center justify-between gap-3">{/* The 4.9 from 120 reviews was invented, like every other rating in
             this data. It comes back when there are real ones. */}
@@ -95,7 +95,7 @@ function FeaturedExpedition({ onClick }) {
         <div>
           <span className="inline-flex items-center gap-2 rounded-md bg-[#073f32]/85 px-2.5 py-2 text-[10px] font-bold tracking-[.14em] text-[#e2bd74]"><Flag className="h-3.5 w-3.5 fill-current" />FEATURED EXPEDITION</span>
           <h3 className="mt-7 font-display text-4xl leading-[.88] sm:text-5xl">Bir Billing:<br />Beyond the<br />Clouds.</h3>
-          <div className="mt-6 flex flex-wrap gap-2 text-[10px] font-semibold tracking-wider text-[#f7e5bd]"><span className="inline-flex items-center gap-1.5 rounded-md bg-[#22634f]/70 px-2.5 py-2"><Clock3 className="h-3.5 w-3.5 text-[#e2bd74]" />3 DAYS</span><span className="inline-flex items-center gap-1.5 rounded-md bg-[#22634f]/70 px-2.5 py-2"><Mountain className="h-3.5 w-3.5 text-[#e2bd74]" />MOUNTAIN ESCAPE</span><span className="inline-flex items-center gap-1.5 rounded-md bg-[#22634f]/70 px-2.5 py-2"><Users className="h-3.5 w-3.5 text-[#e2bd74]" />SMALL GROUP</span></div>
+          <div className="mt-6 flex flex-wrap gap-2 text-[10px] font-semibold tracking-wider text-[#f7e5bd]"><span className="inline-flex items-center gap-1.5 rounded-md bg-[#22634f]/70 px-2.5 py-2"><Clock3 className="h-3.5 w-3.5 text-[#e2bd74]" />3 DAYS</span><span className="inline-flex items-center gap-1.5 rounded-md bg-[#22634f]/70 px-2.5 py-2"><Mountain className="h-3.5 w-3.5 text-[#e2bd74]" />MOUNTAIN TREK</span><span className="inline-flex items-center gap-1.5 rounded-md bg-[#22634f]/70 px-2.5 py-2"><Users className="h-3.5 w-3.5 text-[#e2bd74]" />SOLO &amp; GROUP</span></div>
         </div>
         <div>
           <svg className="mb-4 h-20 w-full opacity-60" viewBox="0 0 300 70" fill="none" aria-hidden="true"><path d="M38 49 C74 24 103 57 142 42 C181 27 182 18 219 25 C246 30 258 18 278 8" stroke="#e8e1c9" strokeWidth="1.2" strokeDasharray="3 6" /><circle cx="38" cy="49" r="5" stroke="#e2bd74" strokeWidth="2" /><path d="M276 5 L286 9 L279 13 Z" fill="#e2bd74" /></svg>

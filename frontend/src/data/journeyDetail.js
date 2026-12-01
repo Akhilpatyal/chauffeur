@@ -323,9 +323,11 @@ export function buildJourneyContent(journeyId) {
     reviews: record.reviews,
     badge: record.discount ? record.discount : record.badge || 'Curated',
     price: record.price,
-    priceNote: 'Inclusive of stay, meals, transfers & sightseeing',
+    priceNote: record.groupOptions
+      ? 'Available for Solo travellers & Private groups'
+      : 'Inclusive of stay, meals, transfers & sightseeing',
     bookingFootnote: journey.bookingFootnote,
-    totalDistance: journey.totalDistance,
+    totalDistance: record.totalDistance || journey.totalDistance,
     heroImage: record.image || images.hero,
     stats: statsFor(record),
     days,
@@ -334,6 +336,8 @@ export function buildJourneyContent(journeyId) {
     highlights: (recordHighlights.length ? recordHighlights : record.tags || []).map(
       (text, i) => ({ icon: highlights[i % highlights.length].icon, text })
     ),
+    inclusions: record.inclusions || included,
+    groupOptions: record.groupOptions || null,
     routeLabels: days.map((day) => shortLabel(day.title)),
     /* Used when a record has no stages at all (most group tours) */
     tags: record.tags || [],

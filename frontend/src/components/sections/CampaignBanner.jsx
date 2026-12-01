@@ -32,10 +32,10 @@ export default function CampaignBanner({ onExploreDeals }) {
 
           {/* Metadata Chips */}
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#DDD4C1]/90 mb-8">
-            <span className="px-3 py-1.5 rounded-md bg-white/10 border border-white/15">SMALL GROUP</span>
-            <span className="px-3 py-1.5 rounded-md bg-white/10 border border-white/15">MOUNTAIN ESCAPE</span>
+            <span className="px-3 py-1.5 rounded-md bg-white/10 border border-white/15">SOLO &amp; GROUP</span>
+            <span className="px-3 py-1.5 rounded-md bg-white/10 border border-white/15">RIDGE TREK</span>
             <span className="px-3 py-1.5 rounded-md bg-white/10 border border-white/15">PARAGLIDING</span>
-            <span className="px-3 py-1.5 rounded-md bg-white/10 border border-white/15">ADVENTURE</span>
+            <span className="px-3 py-1.5 rounded-md bg-white/10 border border-white/15">3 DAYS · 2 NIGHTS</span>
           </div>
 
           {/* Coordinates */}
@@ -48,12 +48,12 @@ export default function CampaignBanner({ onExploreDeals }) {
               onClick={onExploreDeals}
               className="px-6 py-3 rounded-lg bg-[#F4F1E8] hover:bg-white text-[#003B24] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer shadow-lg"
             >
-              <span>View the Journey</span>
+              <span>View Trek &amp; Dates</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
-            <span className="text-xs font-mono text-[#DDD4C1]/60">
-              Upcoming departures announced soon
+            <span className="text-xs font-mono text-[#DDD4C1]/80">
+              Weekly departures · Solo &amp; Group friendly
             </span>
           </div>
 

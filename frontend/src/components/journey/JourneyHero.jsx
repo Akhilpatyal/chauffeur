@@ -67,14 +67,18 @@ export default function JourneyHero({ journey, onCheckAvailability, open = true 
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <span
-                data-hero-meta
-                className="inline-flex items-center gap-2 text-[13px] text-[#F4F1E8]"
-              >
-                <Star className="h-4 w-4 fill-[#B89A5A] text-[#B89A5A]" />
-                <span className="font-bold">{journey.rating}</span>
-                <span className="text-white/60">({journey.reviews} Reviews)</span>
-              </span>
+              {journey.rating && (
+                <span
+                  data-hero-meta
+                  className="inline-flex items-center gap-2 text-[13px] text-[#F4F1E8]"
+                >
+                  <Star className="h-4 w-4 fill-[#B89A5A] text-[#B89A5A]" />
+                  <span className="font-bold">{journey.rating}</span>
+                  {journey.reviews && (
+                    <span className="text-white/60">({journey.reviews} Reviews)</span>
+                  )}
+                </span>
+              )}
 
               <span
                 data-hero-meta

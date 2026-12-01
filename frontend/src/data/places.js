@@ -49,6 +49,10 @@ export const places = {
   mcleodganj: { name: 'McLeod Ganj', lat: 32.2392, lng: 76.3222, ft: 6831, kind: 'town' },
   triund: { name: 'Triund', lat: 32.2667, lng: 76.3500, ft: 9350, kind: 'ridge' },
   bhagsu: { name: 'Bhagsu Falls', lat: 32.2411, lng: 76.3356, ft: 6660, kind: 'landmark' },
+  bir: { name: 'Bir', lat: 32.0420, lng: 76.7230, ft: 4900, kind: 'village' },
+  chokling: { name: 'Chokling Monastery', lat: 32.0462, lng: 76.7248, ft: 4950, kind: 'monastery' },
+  billing: { name: 'Billing Ridge', lat: 32.0585, lng: 76.7428, ft: 7900, kind: 'ridge' },
+  rajgundha: { name: 'Rajgundha', lat: 32.0844, lng: 76.7689, ft: 8900, kind: 'village' },
 
   /* ── Ladakh ──────────────────────────────────────────────────────────── */
   leh: { name: 'Leh', lat: 34.1526, lng: 77.5771, ft: 11562, kind: 'town' },
@@ -118,7 +122,8 @@ const ALIASES = [
   ['solang valley', 'solang'], ['jogini', 'jogini'],
   ['chandratal', 'chandratal'], ['moon lake', 'chandratal'],
   ['mcleod ganj', 'mcleodganj'], ['mcleodganj', 'mcleodganj'],
-  ['bhagsu', 'bhagsu'], ['triund', 'triund'],
+  ['chokling monastery', 'chokling'], ['billing ridge', 'billing'],
+  ['bhagsu', 'bhagsu'], ['triund', 'triund'], ['bir', 'bir'], ['billing', 'billing'], ['rajgundha', 'rajgundha'],
   ['khardung la', 'khardungla'], ['chang la', 'changla'], ['zoji la', 'zojila'],
   ['pangong', 'pangong'], ['nubra', 'nubra'], ['tso moriri', 'tsomoriri'],
   ['thiksey', 'thiksey'], ['diskit', 'diskit'], ['hunder', 'hunder'],

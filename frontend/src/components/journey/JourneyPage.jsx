@@ -219,7 +219,49 @@ export default function JourneyPage({ journeyId, onCheckAvailability }) {
                   />
                 ))}
               <JourneyHighlights highlights={content.highlights} />
-              <IncludedCard />
+              {content.groupOptions && (
+                <section
+                  aria-labelledby="journey-booking-options-heading"
+                  className="rounded-2xl border border-[#E0D6BE] bg-[#E9E1CD] p-5"
+                >
+                  <h3
+                    id="journey-booking-options-heading"
+                    className="font-display text-[19px] text-[#012C18]"
+                  >
+                    Solo &amp; Group Options
+                  </h3>
+                  <div className="mt-3 space-y-3">
+                    {Object.values(content.groupOptions).map((option) => (
+                      <div
+                        key={option.label}
+                        className="rounded-xl border border-[#DDD4C1] bg-[#FAF9F5] p-3.5"
+                      >
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[13px] font-semibold text-[#012C18]">
+                            {option.label}
+                          </span>
+                          <span className="font-mono text-[13px] font-bold text-[#075333]">
+                            {option.price}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11.5px] leading-[1.55] text-[#5E6B63]">
+                          {option.note}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                  {open && (
+                    <button
+                      type="button"
+                      onClick={() => setPanelOpen(true)}
+                      className="mt-4 w-full rounded-lg bg-[#043A25] py-2.5 text-[12px] font-semibold text-[#FAF9F5] transition-colors hover:bg-[#012C18]"
+                    >
+                      Book Solo or Group
+                    </button>
+                  )}
+                </section>
+              )}
+              <IncludedCard items={content.inclusions} />
               <BestTimeCard />
             </aside>
           </div>

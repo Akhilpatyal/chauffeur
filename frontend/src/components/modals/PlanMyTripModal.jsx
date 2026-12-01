@@ -30,7 +30,7 @@ export default function PlanMyTripModal({
     vibe: '',
     duration: '6–8 Days',
     budget: '₹20,000 – ₹35,000',
-    travelers: '2 Travelers',
+    travelers: '1 Traveler (Solo)',
     month: 'Jun – Jul 2026',
     name: '',
     phone: '',
@@ -84,7 +84,7 @@ export default function PlanMyTripModal({
 
   if (!isOpen) return null;
 
-  const destinations = ['Spiti Valley', 'Kashmir Valley', 'Leh Ladakh', 'Meghalaya', 'Rajasthan', 'Kerala', 'Uttarakhand', 'Surprise Me'];
+  const destinations = ['Bir Billing', 'Spiti Valley', 'Kashmir Valley', 'Leh Ladakh', 'Meghalaya', 'Rajasthan', 'Kerala', 'Uttarakhand', 'Surprise Me'];
   const vibes = ['High Mountain Trek', 'Slow Quiet Retreat', 'Overland 4x4 Road Trip', 'Cultural Heritage', 'Off-Grid Wilderness'];
   const durations = ['3–5 Days (Weekend/Short)', '6–8 Days (Classic)', '9–12 Days (Deep Expedition)', '14+ Days (Grand Traverse)'];
   const budgets = ['₹15,000 – ₹25,000 / person', '₹25,000 – ₹45,000 / person', '₹45,000 – ₹80,000 / person', 'Luxury Custom Budget'];
@@ -109,6 +109,7 @@ export default function PlanMyTripModal({
           /* The dashboard shows `topic` in its list column, so it names the
              trip when we know it rather than saying "Custom expedition". */
           topic: interest?.title ?? 'Custom expedition',
+          groupSize: formData.travelers || undefined,
           message: formData.notes.trim() || undefined,
           interest: interest
             ? { kind: interest.kind, slug: interest.slug, title: interest.title }
@@ -304,6 +305,28 @@ export default function PlanMyTripModal({
               {/* Step 3: Contact & Traveler Details */}
               {step === 3 && (
                 <div className="space-y-4 animate-fadeIn">
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-[#043A25] block mb-2">
+                      Travelling As
+                    </label>
+                    <div className="grid grid-cols-3 gap-2">
+                      {['1 Traveler (Solo)', '2 Travelers', 'Group (3+ Travelers)'].map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, travelers: option })}
+                          className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all text-center ${
+                            formData.travelers === option
+                              ? 'bg-[#043A25] text-white border-[#043A25]'
+                              : 'bg-white text-[#012C18]/80 border-[#E3DDCB] hover:border-[#043A25]'
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
                   <div>
                     <label className="text-xs font-bold uppercase tracking-wider text-[#043A25] block mb-1">
                       Full Name

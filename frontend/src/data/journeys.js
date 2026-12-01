@@ -1,7 +1,68 @@
 export const journeys = [
   {
-    id: "spiti-circuit",
+    id: "bir-billing-trek",
     isFeatured: true,
+    title: "Bir Billing Ridge Trek & Flight",
+    location: "Bir Billing, Kangra Valley, Himachal Pradesh",
+    duration: "3 Days · 2 Nights",
+    price: "₹8,999",
+    elevation: "4,900 – 8,200 ft",
+    groupSize: "Solo & Group (1–12 Travelers)",
+    difficulty: "Easy to Moderate",
+    highlights: [
+      "Guided forest trek from Bir to the Billing take-off ridge (7,900 ft)",
+      "Tibetan colony, Chokling Monastery & tea garden walk in Bir",
+      "Sunset bonfire and mountain stargazing camp near Billing",
+      "Optional tandem paragliding descent over the Kangra Valley",
+      "Open for both solo travellers (twin sharing) and private groups"
+    ],
+    description: "A 3-day mountain trek through oak and rhododendron trails from the Tibetan settlement of Bir up to the Billing ridge — open for both solo travellers joining a group and private groups.",
+    image: "/img/banner2-1600.webp",
+    secondaryImage: "/img/banner3-1600.webp",
+    tags: ["Solo & Group", "Ridge Trek", "Paragliding Optional", "Campfire"],
+    upcomingDates: ["Every Friday", "Weekly Departures"],
+    groupOptions: {
+      solo: {
+        label: "Single / Solo Traveller",
+        price: "₹8,999",
+        unit: "per person",
+        note: "Join a weekly small-group departure with same-gender twin sharing included (private tent/room optional)."
+      },
+      group: {
+        label: "Group Booking (4+ Travellers)",
+        price: "₹7,999",
+        unit: "per person",
+        note: "Private or shared group departure with custom dates and a dedicated trek leader."
+      }
+    },
+    itinerary: [
+      {
+        day: "Day 01",
+        title: "Bir Arrival, Chokling Monastery & Tea Gardens",
+        desc: "Arrive in Bir (4,900 ft) and settle into your homestay. Walk through the Tibetan Colony, visit Chokling Monastery, and stroll the Kangra tea gardens before a briefing with your trek leader."
+      },
+      {
+        day: "Day 02",
+        title: "Bir to Billing Ridge Trek & Sunset Camp",
+        desc: "Trek 10 km uphill through oak, deodar, and rhododendron forest trails to Billing Ridge (7,900 ft) and Rajgundha viewpoints. Catch the Dhauladhar sunset from the ridge and gather around a warm camp dinner."
+      },
+      {
+        day: "Day 03",
+        title: "Sunrise Ridge Walk, Optional Paragliding & Departure",
+        desc: "Wake up above the clouds at Billing. Descend on foot or take an optional tandem paragliding flight back to the Bir landing site before evening departures."
+      }
+    ],
+    inclusions: [
+      "2 Nights stay (1 Night Bir homestay + 1 Night Billing ridge camp)",
+      "Daily breakfast and hot mountain dinners (2 Breakfasts, 2 Dinners)",
+      "Certified local trek leader and forest trail permits",
+      "Solo-friendly twin sharing (or private room/tent upgrade on request)",
+      "Local transfers between Bir and trailheads plus first-aid kit"
+    ]
+  },
+  {
+    id: "spiti-circuit",
+    isFeatured: false,
     title: "Spiti Valley High Road Expedition",
     location: "Spiti Valley, Himachal Pradesh",
     duration: "6 Days · 5 Nights",

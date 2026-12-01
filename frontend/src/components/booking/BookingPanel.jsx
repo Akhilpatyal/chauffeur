@@ -65,7 +65,8 @@ export default function BookingPanel({ trip, departures = [], kind = 'fixed_depa
 
   const [form, setForm] = useState(() => ({
     departureId: restored?.departureId ?? departures[0]?._id ?? '',
-    travellerCount: restored?.travellerCount ?? 2,
+    bookingType: restored?.bookingType ?? 'solo',
+    travellerCount: restored?.travellerCount ?? 1,
     startDate: restored?.startDate ?? '',
     dateFlexibilityDays: restored?.dateFlexibilityDays ?? 0,
     roomSharing: restored?.roomSharing ?? '',
@@ -148,6 +149,14 @@ export default function BookingPanel({ trip, departures = [], kind = 'fixed_depa
               dateFlexibilityDays: Number(form.dateFlexibilityDays) || 0,
             };
 
+      const bookingModeNote =
+        form.bookingType === 'solo'
+          ? 'Booking type: Single / Solo (Join Group)'
+          : `Booking type: Group (${form.travellerCount} travellers)`;
+      const combinedNotes = [bookingModeNote, form.specialRequests.trim()]
+        .filter(Boolean)
+        .join(' — ');
+
       const response = await account.bookings.create({
         ...payload,
         idempotencyKey: submissionKey,
@@ -162,7 +171,7 @@ export default function BookingPanel({ trip, departures = [], kind = 'fixed_depa
           roomSharing: form.roomSharing || undefined,
           pickupPoint: form.pickupPoint || undefined,
           budgetRange: form.budgetRange || undefined,
-          specialRequests: form.specialRequests || undefined,
+          specialRequests: combinedNotes || undefined,
         },
       });
 
@@ -263,7 +272,60 @@ export default function BookingPanel({ trip, departures = [], kind = 'fixed_depa
             </div>
           )}
 
-          <Field label="Travellers" id="booking-travellers" error={fieldErrors.travellerCount}>
+          <div>
+            <span className="block text-[12px] font-medium text-[#3B473F]">
+              Booking for
+            </span>
+            <div className="mt-1.5 grid grid-cols-2 gap-2">
+              {[
+                { id: 'solo', label: 'Single / Solo', sub: 'Join a group batch' },
+                { id: 'group', label: 'Group', sub: 'Friends or private' },
+              ].map((mode) => {
+                const active = form.bookingType === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    onClick={() =>
+                      setForm((current) => ({
+                        ...current,
+                        bookingType: mode.id,
+                        travellerCount:
+                          mode.id === 'solo'
+                            ? 1
+                            : Math.max(2, Number(current.travellerCount) || 4),
+                      }))
+                    }
+                    className={`rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                      active
+                        ? 'border-[#043A25] bg-[#043A25] text-[#FAF9F5]'
+                        : 'border-[#DDD4C1] bg-white text-[#012C18] hover:border-[#043A25]/40'
+                    }`}
+                  >
+                    <span className="block text-[12.5px] font-semibold">{mode.label}</span>
+                    <span
+                      className={`block text-[11px] ${
+                        active ? 'text-[#DDD4C1]' : 'text-[#5E6B63]'
+                      }`}
+                    >
+                      {mode.sub}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <Field
+            label="Travellers"
+            id="booking-travellers"
+            hint={
+              form.bookingType === 'solo'
+                ? 'Solo travellers are paired in same-gender twin sharing unless you pick a private room below.'
+                : 'Group bookings of 4+ can request custom dates.'
+            }
+            error={fieldErrors.travellerCount}
+          >
             <input
               id="booking-travellers"
               type="number"
@@ -271,7 +333,14 @@ export default function BookingPanel({ trip, departures = [], kind = 'fixed_depa
               max={40}
               className={inputClass}
               value={form.travellerCount}
-              onChange={set('travellerCount')}
+              onChange={(event) => {
+                const count = Number(event.target.value);
+                setForm((current) => ({
+                  ...current,
+                  travellerCount: event.target.value,
+                  bookingType: count <= 1 ? 'solo' : 'group',
+                }));
+              }}
               required
             />
           </Field>

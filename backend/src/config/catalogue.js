@@ -32,7 +32,7 @@ import { env } from './env.js';
 
 /* Kept sorted, and kept identical to the OPEN entries in the site's
  * availability.js. */
-const DEFAULT_OPEN = ['bir-billing'];
+const DEFAULT_OPEN = ['bir-billing', 'bir-billing-trek'];
 
 function configured() {
   /* Already split and trimmed by the csv parser in config/env.js. */
