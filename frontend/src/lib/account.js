@@ -269,6 +269,18 @@ export const account = {
         method: 'POST',
         body: { reason },
       }),
+
+    createPaymentOrder: (id, body = {}) =>
+      call(`/account/bookings/${encodeURIComponent(id)}/payments/order`, {
+        method: 'POST',
+        body,
+      }),
+
+    verifyPayment: (id, body) =>
+      call(`/account/bookings/${encodeURIComponent(id)}/payments/verify`, {
+        method: 'POST',
+        body,
+      }),
   },
 };
 

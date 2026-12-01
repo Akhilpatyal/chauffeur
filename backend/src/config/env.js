@@ -128,6 +128,10 @@ const schema = z.object({
   SENTRY_DSN: z.string().default(''),
   SENTRY_TRACES_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
 
+  RAZORPAY_KEY_ID: z.string().default(''),
+  RAZORPAY_KEY_SECRET: z.string().default(''),
+  RAZORPAY_WEBHOOK_SECRET: z.string().default(''),
+
   LEAD_RETENTION_DAYS: int(730),
   NEWSLETTER_UNCONFIRMED_RETENTION_DAYS: int(30),
 

@@ -1,7 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Users, Calendar, MapPin, Phone, Mail, Loader2 } from 'lucide-react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
+import { ArrowLeft, Users, Calendar, MapPin, Phone, Mail, Loader2, CreditCard } from 'lucide-react';
 import { account } from '../../lib/account';
 import QuotationCard from './QuotationCard';
+
+const PaymentModal = React.lazy(() => import('../booking/PaymentModal'));
 import { linkProps } from '../../router';
 import {
   StatusBadge,
@@ -40,6 +42,7 @@ export default function BookingDetail({ reference, onError }) {
   const [cancelReason, setCancelReason] = useState('');
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [payOpen, setPayOpen] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -240,6 +243,16 @@ export default function BookingDetail({ reference, onError }) {
                   </>
                 )}
               </p>
+              {balance > 0 && !closed && (
+                <button
+                  type="button"
+                  onClick={() => setPayOpen(true)}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#043A25] to-[#075333] py-3 text-[13px] font-bold text-[#FAF9F5] shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <CreditCard aria-hidden="true" className="h-4 w-4 text-[#E2BD74]" />
+                  <span>Pay {formatAmount(balance, booking.currency)} Now</span>
+                </button>
+              )}
             </section>
           ) : (
             <section className="rounded-2xl border border-dashed border-[#DDD4C1] bg-[#FAF9F5] p-5">
@@ -348,6 +361,16 @@ export default function BookingDetail({ reference, onError }) {
         </p>
         <Timeline events={timeline} className="mt-4" />
       </section>
+
+      {payOpen && (
+        <Suspense fallback={null}>
+          <PaymentModal
+            booking={booking}
+            onClose={() => setPayOpen(false)}
+            onSuccess={load}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -42,6 +42,7 @@ import bookingRoutes from './modules/bookings/routes.js';
 import customerQuotationRoutes from './modules/quotations/routes.js';
 import departureRoutes from './modules/departures/routes.js';
 import availabilityRoutes from './modules/content/availability.routes.js';
+import paymentRoutes from './modules/payments/routes.js';
 
 export const API_PREFIX = '/api/v1';
 
@@ -109,6 +110,7 @@ export async function buildApp({ logger: loggerOption = logger, observability = 
       await publicApi.register(customerQuotationRoutes);
       await publicApi.register(departureRoutes);
       await publicApi.register(availabilityRoutes);
+      await publicApi.register(paymentRoutes);
     },
     { prefix: API_PREFIX },
   );
