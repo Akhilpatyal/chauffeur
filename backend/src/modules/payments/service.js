@@ -5,7 +5,7 @@ import { Customer } from '../../models/Customer.js';
 import { Quotation } from '../../models/Quotation.js';
 import { Booking } from '../../models/Booking.js';
 import { findCustomerBooking } from '../quotations/service.js';
-import { recordBookingEvent } from '../../services/bookingEvents.js';
+import { recordEventQuietly } from '../../services/bookingEvents.js';
 import { badRequest, conflict, notFound } from '../../lib/errors.js';
 
 const isRazorpayConfigured = () =>
@@ -171,14 +171,14 @@ async function applyVerifiedPayment({ payment, providerPaymentId, methodLabel, v
 
   await booking.save();
 
-  await recordBookingEvent({
-    bookingId: booking._id,
-    type: previousStatus !== booking.status ? 'status_changed' : 'payment_received',
+  await recordEventQuietly({
+    booking: booking._id,
+    type: 'payment.succeeded',
     actorKind: 'customer',
-    fromStatus: previousStatus !== booking.status ? previousStatus : null,
-    toStatus: previousStatus !== booking.status ? booking.status : null,
-    summary: `Payment of ₹${Math.round(payment.amount / 100).toLocaleString('en-IN')} verified (${payment.provider})`,
-    payload: {
+    statusFrom: previousStatus !== booking.status ? previousStatus : null,
+    statusTo: previousStatus !== booking.status ? booking.status : null,
+    description: `Payment of ₹${Math.round(payment.amount / 100).toLocaleString('en-IN')} verified (${payment.provider})`,
+    meta: {
       paymentId: String(payment._id),
       providerOrderId: payment.providerOrderId,
       providerPaymentId,

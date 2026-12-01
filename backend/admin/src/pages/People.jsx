@@ -165,7 +165,7 @@ function UsersTab({ user, can, onError, onNotice }) {
             onChange={(event) => setFilters({ ...filters, role: event.target.value })}
           >
             <option value="">All roles</option>
-            {['super_admin', 'admin', 'team_manager', 'caller'].map((role) => (
+            {['super_admin', 'admin', 'team_manager', 'caller', 'guide'].map((role) => (
               <option key={role} value={role}>
                 {roleLabel(role)}
               </option>
@@ -317,7 +317,7 @@ function CreatePerson({ meta, teams, onClose, onCreated, onError, onSubmit }) {
     name: '',
     email: '',
     password: '',
-    role: meta?.assignableRoles?.at(-1) ?? 'caller',
+    role: 'caller',
     teams: [],
   });
   const [saving, setSaving] = useState(false);

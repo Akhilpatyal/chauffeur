@@ -15,7 +15,7 @@
  * control — it only reflects what these rules already decided.
  */
 
-export const ROLES = ['super_admin', 'admin', 'team_manager', 'caller'];
+export const ROLES = ['super_admin', 'admin', 'team_manager', 'caller', 'guide'];
 
 /*
  * Rank exists for one job: stopping horizontal and upward privilege moves.
@@ -27,6 +27,7 @@ export const ROLE_RANK = {
   admin: 30,
   team_manager: 20,
   caller: 10,
+  guide: 5,
 };
 
 export const ROLE_LABELS = {
@@ -34,6 +35,7 @@ export const ROLE_LABELS = {
   admin: 'Admin',
   team_manager: 'Team Manager',
   caller: 'Caller',
+  guide: 'Guide',
 };
 
 /* Every permission the application recognises. A string not in this list is a
@@ -55,6 +57,7 @@ export const PERMISSIONS = [
   'bookings.manage',
   'bookings.assign',
   'bookings.refund',
+  'treks.manage',
 
   'teams.view',
   'teams.create',
@@ -118,6 +121,7 @@ const ADMIN = [
   'leads.delete',
   /* Money back is an admin decision, not a manager's. */
   'bookings.refund',
+  'treks.manage',
   'users.create',
   'users.edit',
   'users.deactivate',
@@ -145,6 +149,7 @@ const ADMIN = [
  */
 export const ROLE_PERMISSIONS = {
   caller: CALLER,
+  guide: [],
   team_manager: TEAM_MANAGER,
   admin: ADMIN,
   super_admin: [...PERMISSIONS],
@@ -162,6 +167,7 @@ export const ROLE_SCOPE = {
   admin: 'all',
   team_manager: 'team',
   caller: 'own',
+  guide: 'own',
 };
 
 /*

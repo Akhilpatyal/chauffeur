@@ -120,7 +120,7 @@ export default async function adminOpsRoutes(fastify) {
       },
     },
     async () => ({
-      data: await AdminUser.find({ isActive: true }).select('name email role').sort({ name: 1 }).lean(),
+      data: await AdminUser.find({ isActive: true, role: { $ne: 'guide' } }).select('name email role').sort({ name: 1 }).lean(),
     }),
   );
 

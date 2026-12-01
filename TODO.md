@@ -36,4 +36,41 @@
 - [ ] **Webhook Setup**: In the Razorpay Dashboard, point webhooks to `https://<api-domain>/api/v1/webhooks/razorpay` and subscribe to `payment.captured` and `order.paid`.
 - [ ] **Real Photography**: Replace placeholder `/img/banner2-1600.webp` and `/img/banner3-1600.webp` in `frontend/src/data/journeys.js` and `frontend/src/data/destinations.js` with original Bir Billing trek photos.
 - [ ] **Operational Facts**: Fill in pickup coordinates, homestay/camp names, and refund policy for `bir-billing-trek` in `frontend/src/data/tripOperations.js`.
-- [ ] **Backend Test Suite**: Run `npm test` in `backend/` with network/MongoDB available to verify `tests/catalogue.test.js` and payment flows end-to-end.
+- [x] **Backend Test Suite**: `npm test` in `backend/` passed, including `tests/catalogue.test.js`.
+- [ ] **Live Payment Verification**: Verify Razorpay capture, webhook delivery and the booking confirmation flow end-to-end with the intended gateway configuration.
+
+---
+
+## 4. Bir Billing Guide and Traveller Operations Pilot
+
+### Implemented
+
+- [x] Add an invite-only Guide role through the existing staff People and sign-in screens. Guides use the Treks tab after changing their temporary password.
+- [x] Let operations publish dated Bir Billing runs for booking requests, open and close guide offers, and release an assignment for reoffering.
+- [x] Give guides Available departures and My departures views. Make claims atomic and prevent the same guide from taking overlapping dates with a unique guide-day index.
+- [x] Add a three-step trip prep form to confirmed fixed-departure Bir Billing bookings. Collect one record per booked traveller, child age, optional adult age, guardian permission confirmation and an emergency contact. Add a step animation that respects reduced-motion preferences.
+- [x] Route medication, allergy, mobility and pace discussions through a private callback request. Operations sees and can close callback tasks from the departure dashboard.
+- [x] Let only the assigned guide view prepared traveller names, child ages and emergency contacts. Let guides post the customer-visible pickup brief, record attendance, mark completion and flag issues for operations.
+- [x] Show group size, prep completion, assignment, pickup brief, attendance and issues in the operations dashboard. Keep closeout available for seven days after the end date.
+- [x] Add trip-prep cleanup after 30 days to the existing retention runner, including dry-run reporting.
+- [x] Fix a payment-service import that prevented the backend from loading. Use the existing booking event API and payment event type.
+- [x] Add an integration test for ownership checks, concurrent claims, scheduling overlap, roster access, pickup briefs and callback handling.
+
+### How to try the pilot
+
+1. In the staff console, have an admin create a Guide account in **People**. The guide signs in, changes the temporary password, then opens **Treks**.
+2. In **Treks**, publish a Bir Billing departure with its confirmed pickup point and open it to guides. Have the guide accept it from **Available departures**.
+3. Open a confirmed booking for that departure in the traveller account. Submit trip prep, then check the roster and post a pickup brief from **My departures**. Use the operations view to handle callbacks and issues.
+
+### Verification
+
+- [x] Traveller and staff production builds passed. The traveller build reports a Tailwind sourcemap warning.
+- [x] The MongoDB-backed trek integration test passed for assignment, roster visibility, trip prep, closeout and retention.
+- [x] All 267 backend tests across 16 suites passed.
+
+### Before a live pilot
+
+- [ ] Verify with a real operations team and guide in a browser. Publish an accurate departure, confirm the route-specific age and suitability policy, document pickup, emergency procedures and refund terms, then verify the complete booking and payment path.
+- [ ] Confirm the guardian verification approach and data retention requirements before collecting real children's details. The pilot records a permission confirmation. Schedule the retention runner for production.
+- [ ] Verify the production MongoDB indexes for dated departures and guide-day keys.
+- [ ] Follow up after the pilot on pre-payment suitability checks, individual adult submission links, automatic reminders and feedback, and support for private trips and other routes. Keep detailed medication information in the private follow-up process.

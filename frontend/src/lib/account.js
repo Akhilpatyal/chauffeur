@@ -252,6 +252,8 @@ export const account = {
      * Quotations. Drafts are never returned by the server, so whatever
      * arrives here is something the desk chose to show.
      */
+    tripPrep: (id) => call('/account/bookings/' + encodeURIComponent(id) + '/trip-prep'),
+    saveTripPrep: (id, body) => call('/account/bookings/' + encodeURIComponent(id) + '/trip-prep', { method: 'PUT', body }),
     quotations: (id) => call(`/account/bookings/${encodeURIComponent(id)}/quotations`),
     acceptQuotation: (id, quotationId) =>
       call(

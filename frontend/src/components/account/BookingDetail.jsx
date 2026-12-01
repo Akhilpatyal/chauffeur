@@ -3,6 +3,8 @@ import { ArrowLeft, Users, Calendar, MapPin, Phone, Mail, Loader2, CreditCard } 
 import { account } from '../../lib/account';
 import QuotationCard from './QuotationCard';
 
+import TripPrep from './TripPrep.jsx';
+
 const PaymentModal = React.lazy(() => import('../booking/PaymentModal'));
 import { linkProps } from '../../router';
 import {
@@ -142,6 +144,10 @@ export default function BookingDetail({ reference, onError }) {
       {/* What is going on, said plainly, directly under the badge rather than
           leaving the reader to interpret a status name. */}
       <p className="mt-2.5 text-[14px] leading-[1.7] text-[#3B473F]">{copy.meaning}</p>
+
+      {booking.status === 'CONFIRMED' && booking.trip?.slug === 'bir-billing-trek' && booking.departure && (
+        <TripPrep key={booking.reference} reference={booking.reference} count={booking.travellerCount} />
+      )}
 
       {booking.closureReason && (
         <div className="mt-3 rounded-xl border border-[#F2D2C9] bg-[#FDF1EE] p-3.5">

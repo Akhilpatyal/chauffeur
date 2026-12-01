@@ -3,6 +3,7 @@ import api from './api.js';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Leads from './pages/Leads.jsx';
+import Treks from './pages/Treks.jsx';
 import Reservations from './pages/Reservations.jsx';
 import Content from './pages/Content.jsx';
 import People from './pages/People.jsx';
@@ -29,12 +30,14 @@ const NAV = [
   /* Either tab of the monitoring screen is enough to justify the entry; the
    * screen itself hides the half the user cannot read. */
   { key: 'monitoring', label: 'Monitoring', anyOf: ['observability.view', 'security.view'] },
+  { key: 'treks', label: 'Treks' },
   { key: 'settings', label: 'Settings' },
 ];
 
 function visibleNav(user) {
   const held = new Set(user.permissions ?? []);
   return NAV.filter((item) => {
+    if (item.key === 'treks') return user.role === 'guide' || (user.scope === 'all' && held.has('treks.manage'));
     if (item.anyOf) return item.anyOf.some((permission) => held.has(permission));
     if (item.permission) return held.has(item.permission);
     return true;
@@ -78,7 +81,9 @@ export default function App() {
   const nav = visibleNav(user);
   /* A caller signing in has no dashboard permission, so landing them on a page
    * that immediately 403s would be the first thing they ever saw. */
-  const current = nav.some((item) => item.key === page) ? page : nav[0]?.key ?? 'settings';
+  const current = user.role === 'guide' && user.mustChangePassword
+    ? 'settings'
+    : nav.some((item) => item.key === page) ? page : nav[0]?.key ?? 'settings';
 
   return (
     <div className="app">
@@ -102,7 +107,7 @@ export default function App() {
           <div style={{ opacity: 0.8 }}>{user.role.replace(/_/g, ' ')}</div>
           {/* What they can see, in words. Saves the "why can't I find that
               lead" conversation before it starts. */}
-          {user.scope && user.scope !== 'all' && (
+          {user.role !== 'guide' && user.scope && user.scope !== 'all' && (
             <div style={{ opacity: 0.6, fontSize: 11 }}>
               {user.scope === 'team' ? 'your teams’ enquiries' : 'enquiries assigned to you'}
             </div>
@@ -127,6 +132,7 @@ export default function App() {
         {current === 'content' && <Content user={user} />}
         {current === 'people' && <People user={user} />}
         {current === 'monitoring' && <Observability user={user} />}
+        {current === 'treks' && !user.mustChangePassword && <Treks user={user} />}
         {current === 'settings' && <Settings user={user} onPasswordChanged={signOut} />}
       </main>
     </div>

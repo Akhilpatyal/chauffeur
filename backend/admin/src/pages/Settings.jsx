@@ -10,15 +10,18 @@ export default function Settings({ user, onPasswordChanged }) {
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '' });
   const [busy, setBusy] = useState(false);
 
+  const canReadFlags = user.permissions.includes('content.view');
   const canToggleFlags = user.permissions.includes('flags.write');
   const canReadAudit = user.permissions.includes('audit.view');
 
   useEffect(() => {
-    api.flags.list().then((response) => setFlags(response.data)).catch((caught) => setError(caught.message));
+    if (canReadFlags) {
+      api.flags.list().then((response) => setFlags(response.data)).catch((caught) => setError(caught.message));
+    }
     if (canReadAudit) {
       api.audit({ limit: 25 }).then((response) => setAudit(response.data)).catch(() => setAudit([]));
     }
-  }, [canReadAudit]);
+  }, [canReadAudit, canReadFlags]);
 
   async function toggle(flag) {
     setError(null);
@@ -62,7 +65,7 @@ export default function Settings({ user, onPasswordChanged }) {
       <div className="page-head">
         <div>
           <h2>Settings</h2>
-          <p>Operational switches, your password, and a record of who changed what.</p>
+          <p>{canReadFlags || canReadAudit ? 'Operational switches, your password, and a record of who changed what.' : 'Manage your password.'}</p>
         </div>
       </div>
 
@@ -70,7 +73,7 @@ export default function Settings({ user, onPasswordChanged }) {
       <Banner kind="ok" onDismiss={() => setNotice(null)}>{notice}</Banner>
 
       <div className="grid cols-2">
-        <div className="card">
+        {canReadFlags && <div className="card">
           <strong>Feature flags</strong>
           <p className="muted small">
             Turning submissions off makes the public forms return a clear message rather than
@@ -109,7 +112,7 @@ export default function Settings({ user, onPasswordChanged }) {
               <p className="muted small">Only a super admin can change these.</p>
             )}
           </div>
-        </div>
+        </div>}
 
         <form className="card stack" onSubmit={changePassword}>
           <strong>Your password</strong>

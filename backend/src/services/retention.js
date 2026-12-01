@@ -1,3 +1,4 @@
+import { Booking } from '../models/Booking.js';
 import { Lead } from '../models/Lead.js';
 import { NewsletterSubscriber } from '../models/NewsletterSubscriber.js';
 import { env } from '../config/env.js';
@@ -66,6 +67,14 @@ export async function runRetention({ dryRun = false } = {}) {
       summary.unconfirmedSubscribersDeleted = result.deletedCount;
     }
   }
+
+  const expiredTripPrep = {
+    tripPrep: { $exists: true },
+    endDate: { $lt: new Date(Date.now() - 30 * 86400000) },
+  };
+  summary.tripPrepCleared = dryRun
+    ? await Booking.countDocuments(expiredTripPrep)
+    : (await Booking.updateMany(expiredTripPrep, { $unset: { tripPrep: '' } })).modifiedCount;
 
   logger.info(summary, 'retention run complete');
   return summary;

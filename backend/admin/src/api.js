@@ -205,6 +205,17 @@ export const api = {
    * scope, so the board's tab figures match the rows that caller can open
    * rather than the whole company's.
    */
+  treks: {
+    operations: async () => (await call('/admin/treks/operations')).data,
+    create: (body) => call('/admin/treks/operations', { method: 'POST', body }),
+    guide: async () => (await call('/admin/treks/guide')).data,
+    operate: (id, action) => call('/admin/treks/operations/' + id, { method: 'PATCH', body: { action } }),
+    accept: (id) => call('/admin/treks/guide/' + id + '/accept', { method: 'POST' }),
+    roster: async (id) => (await call('/admin/treks/guide/' + id + '/roster')).data,
+    followUp: (id, body) => call('/admin/treks/guide/' + id, { method: 'PATCH', body }),
+    resolveCallback: (reference) => call('/admin/treks/operations/callbacks/' + encodeURIComponent(reference), { method: 'POST' }),
+  },
+
   reservations: {
     list: (query) => call(`/admin/reservations?${new URLSearchParams(clean(query))}`),
     get: (id) => call(`/admin/reservations/${id}`),

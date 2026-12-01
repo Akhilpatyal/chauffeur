@@ -91,6 +91,19 @@ const departureSchema = new Schema(
      * room configuration and add-ons are known. */
     pricePerPerson: minorAmountField({ defaultValue: 0 }),
 
+    trekOps: {
+      type: new Schema({
+        offered: Boolean,
+        guide: { type: Schema.Types.ObjectId, ref: 'AdminUser' },
+        brief: String,
+        attendance: Number,
+        completed: Boolean,
+        issue: Boolean,
+      }, { _id: false }),
+      select: false,
+    },
+    guideDayKeys: { type: [String], default: undefined, select: false },
+
     pickupPoint: { type: String, trim: true, maxlength: 200, default: null },
     note: { type: String, trim: true, maxlength: 500, default: null },
 
@@ -107,6 +120,7 @@ const departureSchema = new Schema(
  */
 departureSchema.index({ tripSlug: 1, startDate: 1 }, { unique: true });
 departureSchema.index({ status: 1, startDate: 1 });
+departureSchema.index({ guideDayKeys: 1 }, { unique: true, sparse: true });
 
 /* Seats neither sold nor held. Never negative, however the counters got
  * there. */
@@ -144,6 +158,8 @@ departureSchema.statics.claimFilter = function claimFilter(id, seats) {
 departureSchema.methods.toPublicJSON = function toPublicJSON() {
   const raw = this.toObject({ virtuals: true });
   delete raw.createdBy;
+  delete raw.trekOps;
+  delete raw.guideDayKeys;
   delete raw.__v;
   /* A count is only published where it is real. Elsewhere the client is told
    * availability is confirmed on request, and has no number to misreport. */

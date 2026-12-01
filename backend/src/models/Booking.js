@@ -131,6 +131,17 @@ const bookingSchema = new Schema(
 
     travellerCount: { type: Number, required: true, min: 1, max: 40 },
     travellers: { type: [bookingTravellerSchema], default: [] },
+    tripPrep: {
+      type: new Schema({
+        members: [{ _id: false, name: String, childAge: Number, adultAge: Number }],
+        emergency: { name: String, phone: String },
+        guardianConfirmed: Boolean,
+        callback: Boolean,
+        callbackHandled: Boolean,
+        submittedAt: Date,
+      }, { _id: false }),
+      select: false,
+    },
 
     /* What the lead traveller gave us. Copied from the customer at creation
      * so a later profile edit does not rewrite the contact details on a trip
@@ -251,6 +262,7 @@ bookingSchema.methods.toCustomerJSON = function toCustomerJSON() {
   delete raw.sourceLead;
   delete raw.idempotencyKey;
   delete raw.__v;
+  delete raw.tripPrep;
   for (const traveller of raw.travellers ?? []) delete traveller.idNumber;
 
   return raw;

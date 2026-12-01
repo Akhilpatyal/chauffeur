@@ -1,3 +1,4 @@
+import { trekOpsRoutes, tripPrepRoutes } from './modules/trekOps.js';
 import Fastify from 'fastify';
 import multipart from '@fastify/multipart';
 import { env } from './config/env.js';
@@ -107,6 +108,7 @@ export async function buildApp({ logger: loggerOption = logger, observability = 
       await publicApi.register(telemetryRoutes);
       await publicApi.register(customerAuthRoutes);
       await publicApi.register(bookingRoutes);
+      await publicApi.register(tripPrepRoutes);
       await publicApi.register(customerQuotationRoutes);
       await publicApi.register(departureRoutes);
       await publicApi.register(availabilityRoutes);
@@ -130,6 +132,7 @@ export async function buildApp({ logger: loggerOption = logger, observability = 
       await adminApi.register(complianceRoutes);
       await adminApi.register(adminObservabilityRoutes);
       await adminApi.register(adminReservationRoutes);
+      await adminApi.register(trekOpsRoutes);
       await adminApi.register(adminQuotationRoutes);
     },
     { prefix: `${API_PREFIX}/admin` },
