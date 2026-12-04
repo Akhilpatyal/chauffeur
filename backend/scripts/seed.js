@@ -23,6 +23,8 @@ import { Testimonial } from '../src/models/Testimonial.js';
 import { TeamMember } from '../src/models/TeamMember.js';
 import { Article } from '../src/models/Article.js';
 import { FeatureFlag, FLAG_DEFAULTS } from '../src/models/FeatureFlag.js';
+import { Page } from '../src/models/Page.js';
+import { PAGE_DEFINITIONS } from '../src/config/pages.js';
 import { env } from '../src/config/env.js';
 import {
   journeyFrom,
@@ -63,6 +65,64 @@ async function upsertAll(Model, documents, label) {
   const result = await Model.bulkWrite(operations, { ordered: false });
   console.log(
     `  ${label}: ${result.upsertedCount} created, ${result.modifiedCount} updated, ${documents.length} total`,
+  );
+}
+
+/*
+ * Page records, created but never overwritten.
+ *
+ * Every other collection here is upserted with `$set`, which is right for a
+ * catalogue the seed owns: the frontend data files are the source of truth and
+ * re-running the seed should restore them.
+ *
+ * Pages are the opposite. The desk owns their copy, and `$set` would mean that
+ * the next deploy that happens to run the seed silently reverts every headline
+ * an editor has written. There is no warning for that and no undo. So the copy
+ * goes in with `$setOnInsert` — written once, when the page does not exist —
+ * and a re-run touches nothing.
+ *
+ * The second pass exists because the first one cannot handle a band added
+ * later: a page created in January does not grow a section introduced in
+ * March, and that section would be unreachable from the CMS forever. So new
+ * keys are appended, and only new ones — an existing section keeps whatever
+ * the editor last saved, including having been switched off.
+ */
+async function seedPages() {
+  const operations = PAGE_DEFINITIONS.map((page) => ({
+    updateOne: {
+      filter: { legacyId: page.legacyId },
+      update: {
+        $setOnInsert: {
+          ...page,
+          status: 'published',
+          createdAt: new Date(),
+        },
+      },
+      upsert: true,
+    },
+  }));
+
+  const result = await Page.bulkWrite(operations, { ordered: false });
+
+  /* Backfill bands added to PAGE_DEFINITIONS after a page was first seeded. */
+  let added = 0;
+  for (const definition of PAGE_DEFINITIONS) {
+    const record = await Page.findOne({ legacyId: definition.legacyId });
+    if (!record) continue;
+
+    const present = new Set((record.sections ?? []).map((section) => section.key));
+    const missing = definition.sections.filter((section) => !present.has(section.key));
+    if (missing.length === 0) continue;
+
+    record.sections.push(...missing);
+    await record.save();
+    added += missing.length;
+  }
+
+  console.log(
+    `  pages: ${result.upsertedCount} created, ${PAGE_DEFINITIONS.length} total` +
+      (added > 0 ? `, ${added} new section(s) backfilled` : '') +
+      ' (existing copy left untouched)',
   );
 }
 
@@ -140,6 +200,7 @@ async function main() {
   await upsertAll(TeamMember, (snapshot.team ?? []).map(teamMemberFrom), 'team members');
   await upsertAll(Article, (snapshot.journalArticles ?? []).map(articleFrom), 'journal articles');
 
+  await seedPages();
   await seedFlags();
 
   console.log('\n  building indexes...');

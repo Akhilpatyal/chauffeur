@@ -35,7 +35,7 @@ export function AboutIcon({ name, className = 'h-4 w-4', strokeWidth = 1.6 }) {
   return <Icon className={className} strokeWidth={strokeWidth} />;
 }
 
-/* Section eyebrow - the same mono/gold label used across TAIFER */
+/* Section eyebrow - the same mono/gold label used across CHAUFER */
 export function Eyebrow({ children, tone = 'forest', className = '' }) {
   return (
     <span

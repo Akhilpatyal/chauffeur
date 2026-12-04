@@ -2,7 +2,7 @@
   "name": "taifer-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Backend API for the Taifer Himalayan travel platform \u2014 lead capture, content, admin.",
+  "description": "Backend API for the Taifer Himalayan travel platform — lead capture, content, admin.",
   "type": "module",
   "engines": {
     "node": ">=20.11.0"
@@ -13,7 +13,7 @@
     "start": "node src/server.js",
     "worker": "node src/workers/index.js",
     "worker:dev": "node --watch src/workers/index.js",
-    "lint": "eslint src scripts tests",
+    "lint": "eslint src scripts tests admin/src admin/public",
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
     "test:coverage": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --coverage",
     "extract:frontend-data": "node scripts/extract-frontend-data.js",
@@ -51,6 +51,7 @@
     "nodemailer": "^7.0.3",
     "pino": "^9.5.0",
     "sanitize-html": "2.13.1",
+    "web-push": "^4.0.0",
     "zod": "^3.24.1",
     "zod-to-json-schema": "^3.24.1"
   },

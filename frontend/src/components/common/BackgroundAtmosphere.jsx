@@ -19,7 +19,7 @@ export default function BackgroundAtmosphere({ variant = 'light', showMountainLi
       </div>
       
       <div className={`absolute bottom-12 right-10 font-mono text-[10px] tracking-[0.25em] uppercase ${isDark ? 'text-white/10' : 'text-[#012C18]/15'} hidden md:block`}>
-        TRANS-HIMALAYAN EXPEDITION SECTOR · TAIFER EXP-08
+        TRANS-HIMALAYAN EXPEDITION SECTOR · CHAUFER EXP-08
       </div>
 
       {/* Faint Compass graphic watermark from logo */}

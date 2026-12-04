@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import api from '../api.js';
+import api, { getToken } from '../api.js';
 import { Banner, formatDate } from '../components/ui.jsx';
+import { pushState, enablePush, disablePush, pushSupported } from '../push.js';
 
 export default function Settings({ user, onPasswordChanged }) {
   const [flags, setFlags] = useState([]);
@@ -9,6 +10,55 @@ export default function Settings({ user, onPasswordChanged }) {
   const [notice, setNotice] = useState(null);
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '' });
   const [busy, setBusy] = useState(false);
+
+  /*
+   * Notification state, read on mount without asking for anything.
+   *
+   * `pushState` must not trigger the permission prompt as a side effect:
+   * a prompt nobody asked for is the fastest way to get a permanent denial,
+   * and a denial cannot be undone from here — the browser never shows the
+   * prompt again. So the prompt only ever happens on a deliberate click.
+   */
+  const [push, setPush] = useState(null);
+  const [pushBusy, setPushBusy] = useState(false);
+
+  useEffect(() => {
+    if (!pushSupported()) {
+      setPush({ supported: false });
+      return;
+    }
+    pushState(getToken())
+      .then(setPush)
+      .catch(() => setPush({ supported: false }));
+  }, []);
+
+  async function togglePush() {
+    setPushBusy(true);
+    setError(null);
+
+    const result = push?.subscribed ? await disablePush(getToken()) : await enablePush(getToken());
+
+    if (!result.ok) {
+      /* Each reason needs its own sentence. "Denied" in particular has to
+       * explain that the only way back is browser settings, because the
+       * button will never work again otherwise and retrying looks sensible. */
+      setError(
+        {
+          unsupported: 'This browser cannot show notifications.',
+          'not-configured': 'Notifications are not set up on the server yet (VAPID keys missing).',
+          denied:
+            'This browser has blocked notifications. Allow them for this site in your browser settings — we cannot ask again from here.',
+          'save-failed': 'The browser allowed it but we could not save the subscription. Try again.',
+          server: 'Could not reach the server. Nothing has changed.',
+        }[result.reason] ?? 'Could not change notification settings.',
+      );
+    } else {
+      setNotice(push?.subscribed ? 'Notifications turned off for this browser.' : 'Notifications on for this browser.');
+    }
+
+    setPush(await pushState(getToken()).catch(() => push));
+    setPushBusy(false);
+  }
 
   const canReadFlags = user.permissions.includes('content.view');
   const canToggleFlags = user.permissions.includes('flags.write');
@@ -73,6 +123,38 @@ export default function Settings({ user, onPasswordChanged }) {
       <Banner kind="ok" onDismiss={() => setNotice(null)}>{notice}</Banner>
 
       <div className="grid cols-2">
+        {/*
+          Only shown where it can actually work.
+
+          Hidden entirely when the browser cannot do push or the server has no
+          VAPID keys, rather than shown disabled: a greyed-out toggle with no
+          explanation invites someone to file a bug, and there is nothing they
+          could do about either cause.
+         */}
+        {push?.supported && push?.configured && (
+          <div className="card">
+            <strong>Notifications on this browser</strong>
+            <p className="muted small">
+              Alerts for new bookings, payments received, trek issues and SOS presses. Per
+              browser, not per account — turn it on where you actually work, and your other
+              machines stay quiet.
+            </p>
+            <div className="row" style={{ marginTop: 10 }}>
+              <button
+                type="button"
+                className={push.subscribed ? '' : 'primary'}
+                disabled={pushBusy}
+                onClick={togglePush}
+              >
+                {pushBusy ? 'Working…' : push.subscribed ? 'Turn off' : 'Turn on'}
+              </button>
+              <span className="muted small">
+                {push.subscribed ? 'On for this browser' : 'Off'}
+              </span>
+            </div>
+          </div>
+        )}
+
         {canReadFlags && <div className="card">
           <strong>Feature flags</strong>
           <p className="muted small">

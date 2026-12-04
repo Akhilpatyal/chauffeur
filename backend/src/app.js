@@ -1,4 +1,5 @@
 import { trekOpsRoutes, tripPrepRoutes } from './modules/trekOps.js';
+import { safetyRoutes, sosRoutes } from './modules/safety.js';
 import Fastify from 'fastify';
 import multipart from '@fastify/multipart';
 import { env } from './config/env.js';
@@ -43,6 +44,7 @@ import bookingRoutes from './modules/bookings/routes.js';
 import customerQuotationRoutes from './modules/quotations/routes.js';
 import departureRoutes from './modules/departures/routes.js';
 import availabilityRoutes from './modules/content/availability.routes.js';
+import pageContentRoutes from './modules/content/pages.routes.js';
 import paymentRoutes from './modules/payments/routes.js';
 
 export const API_PREFIX = '/api/v1';
@@ -109,9 +111,11 @@ export async function buildApp({ logger: loggerOption = logger, observability = 
       await publicApi.register(customerAuthRoutes);
       await publicApi.register(bookingRoutes);
       await publicApi.register(tripPrepRoutes);
+      await publicApi.register(sosRoutes);
       await publicApi.register(customerQuotationRoutes);
       await publicApi.register(departureRoutes);
       await publicApi.register(availabilityRoutes);
+      await publicApi.register(pageContentRoutes);
       await publicApi.register(paymentRoutes);
     },
     { prefix: API_PREFIX },
@@ -133,13 +137,14 @@ export async function buildApp({ logger: loggerOption = logger, observability = 
       await adminApi.register(adminObservabilityRoutes);
       await adminApi.register(adminReservationRoutes);
       await adminApi.register(trekOpsRoutes);
+      await adminApi.register(safetyRoutes);
       await adminApi.register(adminQuotationRoutes);
     },
     { prefix: `${API_PREFIX}/admin` },
   );
 
   app.get('/', { schema: { hide: true } }, async () => ({
-    name: 'Taifer API',
+    name: 'Chaufer API',
     version: '1.0.0',
     docs: '/api/docs',
     health: '/health',

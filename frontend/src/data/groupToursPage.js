@@ -266,7 +266,7 @@ export const groupTestimonials = [
   {
     id: 'arjun',
     quote:
-      'Spiti trip with Taifer was a dream come true. Great arrangements, good stays and an incredible group of people.',
+      'Spiti trip with Chaufer was a dream come true. Great arrangements, good stays and an incredible group of people.',
     name: 'Arjun Mehta',
     rating: 5,
     avatars: [photo('1507003211169-0a1dd7228f2d', 80), photo('1534528741775-53994a69daeb', 80)],

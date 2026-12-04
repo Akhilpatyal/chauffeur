@@ -42,7 +42,7 @@
  *     lat: 32.2432, lng: 77.1892,
  *     reportBy: '05:30',     // when to be there
  *     departsAt: '06:00',    // when the vehicle leaves
- *     note: 'Look for the vehicle with a Taifer board at the north gate.',
+ *     note: 'Look for the vehicle with a Chaufer board at the north gate.',
  *     alternatives: [
  *       { point: 'Bhuntar Airport', lat: 31.8766, lng: 77.1544, surcharge: '₹500 per vehicle' },
  *     ],
@@ -86,7 +86,7 @@
  *     vehicle: 'Tempo Traveller, 16-seater (max 14 travellers)',
  *     seating: 'Pushback seats, one seat per person, luggage on the carrier',
  *     shared: true,                      // false for a private departure
- *     coordinator: 'A Taifer road leader travels with the group throughout',
+ *     coordinator: 'A Chaufer road leader travels with the group throughout',
  *     soloPolicy: 'Solo travellers are paired with a same-gender roommate at no extra cost. A private room is ₹X per night.',
  *   },
  */

@@ -4,6 +4,7 @@ import { account } from '../../lib/account';
 import QuotationCard from './QuotationCard';
 
 import TripPrep from './TripPrep.jsx';
+import SosButton from './SosButton.jsx';
 
 const PaymentModal = React.lazy(() => import('../booking/PaymentModal'));
 import { linkProps } from '../../router';
@@ -147,6 +148,26 @@ export default function BookingDetail({ reference, onError }) {
 
       {booking.status === 'CONFIRMED' && booking.trip?.slug === 'bir-billing-trek' && booking.departure && (
         <TripPrep key={booking.reference} reference={booking.reference} count={booking.travellerCount} />
+      )}
+
+      {/*
+        The emergency button, on confirmed bookings only.
+
+        Deliberately scoped that way. On an enquiry that has not been confirmed
+        there is no trip, no guide and no departure for the desk to act on, so
+        the button would raise an alert nobody can respond to — and a panic
+        button that produces an unactionable alert is worse than none, because
+        the traveller believes they have called for help.
+
+        Shown for the whole life of a confirmed booking rather than only during
+        the trip window: somebody travelling to the pickup point the night
+        before is exactly as entitled to reach us, and gating it on dates would
+        hide it at the moment it is most likely to be needed.
+       */}
+      {booking.status === 'CONFIRMED' && (
+        <div className="mt-4">
+          <SosButton bookingReference={booking.reference} />
+        </div>
       )}
 
       {booking.closureReason && (

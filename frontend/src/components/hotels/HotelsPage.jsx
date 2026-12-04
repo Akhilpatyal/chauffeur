@@ -284,12 +284,12 @@ export default function HotelsPage({ onEnquire }) {
                 </div>
               </div>
 
-              {/* Taifer recommends */}
+              {/* Chaufer recommends */}
               <div className="mt-7 rounded-2xl border border-[#E3DDCB] bg-[#EFEBDD]/70 p-4">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
                     <h3 className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-[#012C18]">
-                      Taifer Recommends
+                      Chaufer Recommends
                       <Star className="h-3.5 w-3.5 fill-[#B89A5A] text-[#B89A5A]" />
                     </h3>
                     <p className="mt-1 text-[11.5px] text-[#7C857E]">

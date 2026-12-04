@@ -16,7 +16,6 @@
  */
 import mongoose from 'mongoose';
 import { connectMongo, disconnectMongo } from '../src/db/mongoose.js';
-import { AdminUser } from '../src/models/AdminUser.js';
 import { ROLES } from '../src/config/permissions.js';
 
 const dryRun = process.argv.includes('--dry-run');

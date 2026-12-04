@@ -4,8 +4,11 @@ import { groupTourCards } from '../../data/groupToursPage';
 import { whyUsStages } from '../../data/whyUsData';
 import { availabilityFor, isOpen } from '../../data/availability';
 import { SHOW_SEAT_SCARCITY } from '../../data/companyFacts';
+import { sectionFor } from '../../data/pageContent';
 
 export default function GroupTours({ onJoinTour, onExploreAllGroups }) {
+  const cms = sectionFor('home', 'groupTours');
+
   const [activeIdx, setActiveIdx] = useState(0);
   const featuredTour = groupTourCards[activeIdx] || groupTourCards[0];
 
@@ -39,15 +42,19 @@ export default function GroupTours({ onJoinTour, onExploreAllGroups }) {
           <div className="lg:col-span-5 space-y-4">
             <div>
               <span className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#B89A5A] block mb-1">
-                GROUP TOURS
+                {cms.eyebrow ?? 'GROUP TOURS'}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#003B24] leading-tight">
-                Travel together. <br /> Remember forever.
+                {cms.heading ?? (
+                  <>
+                    Travel together. <br /> Remember forever.
+                  </>
+                )}
               </h2>
 
               <p className="mt-3 max-w-[46ch] text-[13.5px] leading-[1.7] text-[#003B24]/75">
-                Not just places to go, but stories to share. A new collection of journeys is on
-                its way.
+                {cms.subheading ??
+                  'Not just places to go, but stories to share. A new collection of journeys is on its way.'}
               </p>
 
               <button

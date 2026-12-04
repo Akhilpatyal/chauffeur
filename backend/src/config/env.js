@@ -97,7 +97,7 @@ const schema = z.object({
   SMTP_SECURE: z.coerce.boolean().default(false),
   SMTP_USER: z.string().default(''),
   SMTP_PASSWORD: z.string().default(''),
-  EMAIL_FROM: z.string().default('Taifer <hello@taifer.com>'),
+  EMAIL_FROM: z.string().default('Chaufer <hello@taifer.com>'),
   EMAIL_REPLY_TO: z.string().default('hello@taifer.com'),
   LEAD_ALERT_EMAILS: csv,
 
@@ -131,6 +131,38 @@ const schema = z.object({
   RAZORPAY_KEY_ID: z.string().default(''),
   RAZORPAY_KEY_SECRET: z.string().default(''),
   RAZORPAY_WEBHOOK_SECRET: z.string().default(''),
+
+  /*
+   * Web push (staff and guides only — see services/push.js).
+   *
+   * Generate once with `npx web-push generate-vapid-keys`. The public key is
+   * served to the browser and is not a secret; the private key is, and is the
+   * reason this is read from the environment rather than committed.
+   *
+   * Deliberately not in the boot-blocking checks: push is an operational
+   * convenience, and an unconfigured notification channel is not a reason to
+   * refuse to start an API that can take bookings perfectly well without it.
+   * Unset means disabled, logged once, and every send returns zero.
+   *
+   * Do not rotate these. A subscription is bound to the keypair that created
+   * it, so new keys silently invalidate every browser that has already granted
+   * permission, with nothing to prompt them to grant it again.
+   */
+  VAPID_PUBLIC_KEY: z.string().default(''),
+  VAPID_PRIVATE_KEY: z.string().default(''),
+  /* A mailto: or https: URL the push services can use to contact us about
+   * abuse. They require one; this is not optional in practice. */
+  VAPID_SUBJECT: z.string().default(''),
+
+  /*
+   * How late a trek waypoint may be before the desk is alerted.
+   *
+   * Forty-five minutes because a group runs late for entirely ordinary
+   * reasons — a long lunch, a slow walker, a photograph — and an alarm that
+   * fires on all of them is an alarm the desk learns to dismiss. Short enough
+   * to matter, long enough to mean something.
+   */
+  TREK_CHECKIN_GRACE_MINUTES: int(45),
 
   LEAD_RETENTION_DAYS: int(730),
   NEWSLETTER_UNCONFIRMED_RETENTION_DAYS: int(30),

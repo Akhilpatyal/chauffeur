@@ -5,6 +5,7 @@ import { Hotel } from '../../models/Hotel.js';
 import { Testimonial } from '../../models/Testimonial.js';
 import { TeamMember } from '../../models/TeamMember.js';
 import { Article } from '../../models/Article.js';
+import { Page } from '../../models/Page.js';
 import {
   journeyWrite,
   destinationWrite,
@@ -13,6 +14,7 @@ import {
   testimonialWrite,
   teamMemberWrite,
   articleWrite,
+  pageWrite,
 } from './schemas.js';
 
 /*
@@ -47,6 +49,10 @@ const LIST_FIELDS = {
   team: 'slug name role bio image social sortOrder',
   articles:
     'slug title category excerpt readingTime author dateLabel image tags isFeatured publishedAt sortOrder',
+  /* A page listing feeds the navbar and the admin sidebar, neither of which
+   * needs the hero or the section copy — those are read one page at a time by
+   * slug. Keeping them out of the list keeps the nav request small. */
+  pages: 'slug title path navLabel navOrder status updatedAt',
 };
 
 function tagFilter(filter, tags) {
@@ -195,7 +201,29 @@ export const CONTENT_TYPES = {
       return filter;
     },
   },
+  /*
+   * The website's own pages, one record per route.
+   *
+   * No buildFilter and no tag or price handling: there is nothing to filter a
+   * set of seven pages by, and `sortable` is limited to the two orders that
+   * mean anything — the navbar's order and the title.
+   */
+  pages: {
+    model: Page,
+    label: 'Page',
+    cacheTag: 'pages',
+    listFields: LIST_FIELDS.pages,
+    labelField: 'title',
+    slugSource: 'title',
+    writeSchema: pageWrite,
+    sortable: ['navOrder', 'sortOrder', 'title', 'updatedAt'],
+    defaultSort: { navOrder: 1, title: 1 },
+    buildFilter() {
+      return {};
+    },
+  },
 };
+
 
 export const CONTENT_KEYS = Object.keys(CONTENT_TYPES);
 

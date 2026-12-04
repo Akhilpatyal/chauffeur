@@ -49,7 +49,7 @@ export default function AboutHero({ onExploreJourneys, onWatchStory }) {
           </h1>
 
           <p className="hero-rise mt-5 max-w-[440px] text-[14px] leading-relaxed text-white/75 sm:text-[15px]">
-            Taifer is more than a travel company —<br className="hidden sm:block" /> we are a
+            Chaufer is more than a travel company —<br className="hidden sm:block" /> we are a
             community of explorers, storytellers
             <br className="hidden sm:block" /> and dreamers.
           </p>

@@ -11,6 +11,7 @@ const { QUEUE_NAMES, JOB_NAMES, scheduleRepeatableJobs, closeQueues } = await im
 const { processNotificationJob } = await import('../services/notifications.js');
 const { sweepOutbox } = await import('./sweeper.js');
 const { runRetention } = await import('../services/retention.js');
+const { sweepOverdueCheckins } = await import('../services/trekSafety.js');
 
 /*
  * Background worker process.
@@ -49,6 +50,7 @@ workers.push(
     async (job) => {
       if (job.name === JOB_NAMES.sweepOutbox) return sweepOutbox();
       if (job.name === JOB_NAMES.retention) return runRetention();
+      if (job.name === JOB_NAMES.trekCheckinSweep) return sweepOverdueCheckins();
       logger.warn({ jobName: job.name }, 'unknown maintenance job');
       return null;
     },

@@ -9,18 +9,36 @@
 const photo = (id, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
 
+/*
+ * PHOTOGRAPH PROVENANCE
+ *
+ * Four of these were stock pictures of the wrong continent: the Solang and
+ * paragliding slots both pointed at Manarola in the Cinque Terre, the
+ * Himachali cuisine slot at a stack of pancakes, and the snow slot at a bowl
+ * of restaurant curry. Each replacement below was downloaded and looked at
+ * before it was put here, which is the only way to check a stock id.
+ *
+ * They are still stock, and still not photographs of your trips. Every one
+ * wants replacing with a real picture before this is advertised — the comment
+ * at the top of this file is how.
+ */
 export const images = {
   hero: '/img/banner1-1600.webp',
   manaliArrival: photo('1601918774946-25832a4be0d6'),
-  solangValley: photo('1516483638261-f4dbaf036963'),
+  /* Verified: a Himachal river valley under pine forest. */
+  solangValley: photo('1609920658906-8223bd289001'),
   rohtangPass: photo('1519681393784-d120267933ba'),
   kulluManikaran: photo('1544735716-392fe2489ffa'),
   kasolTosh: photo('1506905925346-21bda4d32df4'),
   departure: photo('1470071459604-3b5ec3a7fe05'),
-  paragliding: photo('1516483638261-f4dbaf036963', 900),
+  /* Verified: a paraglider over snow-covered Himalayan peaks. */
+  paragliding: photo('1497267049703-01d7eb538c99', 900),
   riversideCamping: photo('1504280390367-361c6d9f38f4', 900),
-  himachaliFood: photo('1567620905732-2d1ec7ab7445', 900),
-  snowActivities: photo('1585937421612-70a008356fbe', 900),
+  /* Verified: an Indian thali. Not a Himachali dham, which is what this
+   * slot actually wants — see the alt text below. */
+  himachaliFood: photo('1742281257687-092746ad6021', 900),
+  /* Verified: walkers on a snow-covered Himalayan ridge. */
+  snowActivities: photo('1626621341517-bbf3d9990a23', 900),
   videoPreview: photo('1596895111956-bf1cf0599ce5', 1600),
 };
 
@@ -169,7 +187,10 @@ export const experiences = [
     title: 'Local Himachali Cuisine',
     category: 'Food & Culture',
     image: images.himachaliFood,
-    alt: 'A spread of traditional Himachali dishes',
+    /* Describes the picture, not the ambition. The photograph is an Indian
+     * thali; calling it Himachali in the alt text would put a claim in the
+     * accessibility layer that the image does not support. */
+    alt: 'An Indian thali served in steel bowls',
   },
   {
     id: 'snow',

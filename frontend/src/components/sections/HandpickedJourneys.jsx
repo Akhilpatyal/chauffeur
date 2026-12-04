@@ -3,6 +3,7 @@ import { ArrowRight, Clock3, Flag, Mountain, Sparkles, Star, Users } from 'lucid
 import { journeys } from '../../data/journeys';
 import { responsiveImage } from '../../lib/images';
 import { navigateTo } from '../../router';
+import { sectionFor } from '../../data/pageContent';
 
 /*
  * The one trip we are running, and the ones that are not open yet.
@@ -107,6 +108,8 @@ function FeaturedExpedition({ onClick }) {
 }
 
 export default function HandpickedJourneys() {
+  const cms = sectionFor('home', 'handpicked');
+
   const items = [
     {
       id: 'bir-billing-escape',
@@ -129,7 +132,7 @@ export default function HandpickedJourneys() {
       <FlightPath />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <header className="relative mb-10 flex flex-col gap-5 lg:mb-12 lg:flex-row lg:items-start lg:justify-between">
-          <div><span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[.16em] text-[#31574d]"><Sparkles className="h-3.5 w-3.5 text-[#c69a52]" />EXPLORE THE WORLD</span><h2 className="mt-3 max-w-2xl font-display text-5xl leading-[.86] tracking-tight sm:text-6xl lg:text-7xl">Your next adventure<br /><span className="italic text-[#c69a52]">starts</span> here.</h2></div>
+          <div><span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[.16em] text-[#31574d]"><Sparkles className="h-3.5 w-3.5 text-[#c69a52]" />{cms.eyebrow ?? 'EXPLORE THE WORLD'}</span><h2 className="mt-3 max-w-2xl font-display text-5xl leading-[.86] tracking-tight sm:text-6xl lg:text-7xl">{cms.heading ?? (<>Your next adventure<br /><span className="italic text-[#c69a52]">starts</span> here.</>)}</h2></div>
         </header>
 
         <div className="grid items-stretch gap-7 lg:grid-cols-[1.25fr_.95fr_.82fr]">

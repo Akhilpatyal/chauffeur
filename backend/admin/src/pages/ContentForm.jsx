@@ -50,6 +50,14 @@ function initialValues(type, record) {
            timestamp. */
         values[field.name] = current ? String(current).slice(0, 10) : '';
         break;
+      case 'sections':
+        /* Copied rather than referenced: the editor replaces section objects
+           on every keystroke and mutating the loaded record would make
+           "discard changes" discard nothing. */
+        values[field.name] = Array.isArray(current)
+          ? current.map((section) => ({ ...section }))
+          : [];
+        break;
       default:
         values[field.name] = current ?? '';
     }
@@ -101,6 +109,30 @@ function buildPayload(type, values) {
       case 'multiselect':
         writePath(payload, field.name, value ?? []);
         break;
+      case 'sections':
+        /*
+         * Blank inputs become null, not "".
+         *
+         * The frontend treats null as "no override, use the compiled-in copy"
+         * and would treat an empty string as an override to nothing — which
+         * renders a band with no heading. Clearing a field is how an editor
+         * reverts, so this conversion is the difference between an undo and a
+         * blank section.
+         */
+        writePath(
+          payload,
+          field.name,
+          (value ?? []).map((section) => ({
+            key: section.key,
+            label: section.label ?? null,
+            eyebrow: section.eyebrow?.trim() ? section.eyebrow : null,
+            heading: section.heading?.trim() ? section.heading : null,
+            subheading: section.subheading?.trim() ? section.subheading : null,
+            ctaLabel: section.ctaLabel?.trim() ? section.ctaLabel : null,
+            visible: section.visible !== false,
+          })),
+        );
+        break;
       case 'date':
         /* Empty clears the date rather than leaving the old one in place —
            "this no longer opens on a schedule" is a real edit, and the API
@@ -117,12 +149,112 @@ function buildPayload(type, values) {
   return payload;
 }
 
+/*
+ * THE SECTION LIST FOR A PAGE.
+ *
+ * Every other field here is one input. This one edits an array of objects, and
+ * the shape is fixed by the server — the editor can change a band's wording
+ * and switch it off, but cannot add, delete or reorder one, because the bands
+ * are React components and a list the code cannot render is not an edit, it is
+ * a broken page.
+ *
+ * So there is no "add section" button, and that absence is the design rather
+ * than an omission.
+ *
+ * WHY EACH BAND IS A BLOCK RATHER THAN A ROW
+ *
+ * The obvious build is a table: one row per section, a column per field. At
+ * the width this drawer actually gets, five columns leaves roughly 90px each,
+ * which truncates every heading to about nine characters — the same mistake
+ * the quotation builder made before it was rebuilt as stacked blocks. A band
+ * whose heading you cannot read is a band you cannot edit.
+ *
+ * THE EMPTY-STRING RULE
+ *
+ * An empty input means "use the wording the site ships with", not "render
+ * nothing". buildPayload turns it back into null for exactly that reason, so
+ * clearing a field is how an editor reverts their own change — there is
+ * otherwise no undo, and asking a developer to restore a headline is not one.
+ */
+function SectionsEditor({ sections, onChange }) {
+  const update = (index, key, value) => {
+    const next = sections.map((section, position) =>
+      position === index ? { ...section, [key]: value } : section,
+    );
+    onChange(next);
+  };
+
+  if (sections.length === 0) {
+    return (
+      <div className="muted small">
+        This page has no editable sections yet. Run the seed to create them.
+      </div>
+    );
+  }
+
+  return (
+    <div className="stack">
+      {sections.map((section, index) => (
+        <div
+          key={section.key}
+          style={{
+            border: '1px solid #e2ddd4',
+            borderRadius: 8,
+            padding: 12,
+            /* Switched-off bands are dimmed rather than hidden or moved: an
+             * editor needs to see that a section exists in order to switch it
+             * back on, and a list that reorders itself as you toggle is a list
+             * you lose your place in. */
+            opacity: section.visible === false ? 0.55 : 1,
+          }}
+        >
+          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+            <strong>{section.label || section.key}</strong>
+            <label className="row shrink" style={{ gap: 6, alignItems: 'center' }}>
+              <input
+                type="checkbox"
+                checked={section.visible !== false}
+                onChange={(event) => update(index, 'visible', event.target.checked)}
+              />
+              <span className="small">{section.visible === false ? 'Hidden' : 'Shown'}</span>
+            </label>
+          </div>
+
+          <div className="stack" style={{ marginTop: 8 }}>
+            <input
+              placeholder="Small label above the heading"
+              value={section.eyebrow ?? ''}
+              onChange={(event) => update(index, 'eyebrow', event.target.value)}
+            />
+            <input
+              placeholder="Heading"
+              value={section.heading ?? ''}
+              onChange={(event) => update(index, 'heading', event.target.value)}
+            />
+            <textarea
+              rows={2}
+              placeholder="Supporting text"
+              value={section.subheading ?? ''}
+              onChange={(event) => update(index, 'subheading', event.target.value)}
+            />
+            <input
+              placeholder="Button text"
+              value={section.ctaLabel ?? ''}
+              onChange={(event) => update(index, 'ctaLabel', event.target.value)}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Field({ field, value, onChange, onUpload, uploading }) {
   const id = `field-${field.name}`;
   const common = { id, value: value ?? '', onChange: (event) => onChange(field.name, event.target.value) };
 
   return (
-    <div style={{ gridColumn: ['textarea', 'list'].includes(field.kind) ? '1 / -1' : undefined }}>
+    <div style={{ gridColumn: ['textarea', 'list', 'sections'].includes(field.kind) ? '1 / -1' : undefined }}>
       <label htmlFor={id}>
         {field.label}
         {field.required && <span style={{ color: '#d65a3a' }}> *</span>}
@@ -207,6 +339,13 @@ function Field({ field, value, onChange, onUpload, uploading }) {
             )}
           </div>
         </div>
+      )}
+
+      {field.kind === 'sections' && (
+        <SectionsEditor
+          sections={Array.isArray(value) ? value : []}
+          onChange={(next) => onChange(field.name, next)}
+        />
       )}
 
       {['text', 'money'].includes(field.kind) && <input {...common} />}

@@ -1,7 +1,10 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { sectionFor } from '../../data/pageContent';
 
 export default function CampaignBanner({ onExploreDeals }) {
+  const cms = sectionFor('home', 'campaign');
+
   return (
     <section className="relative py-20 sm:py-28 bg-[#012C18] text-[#F4F1E8] overflow-hidden">
       {/* Full-bleed Background */}
@@ -19,15 +22,15 @@ export default function CampaignBanner({ onExploreDeals }) {
         <div className="max-w-2xl">
           
           <span className="text-[11px] font-mono font-bold tracking-[0.25em] uppercase text-[#B89A5A] block mb-4">
-            FEATURED JOURNEY
+            {cms.eyebrow ?? 'FEATURED JOURNEY'}
           </span>
 
           <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl text-[#F4F1E8] font-normal leading-[1.05] tracking-tight mb-4">
-            BIR BILLING
+            {cms.heading ?? 'BIR BILLING'}
           </h2>
 
           <h3 className="font-display text-2xl sm:text-3xl text-[#DDD4C1] font-normal leading-tight mb-6">
-            A LITTLE CLOSER TO THE SKY.
+            {cms.subheading ?? 'A LITTLE CLOSER TO THE SKY.'}
           </h3>
 
           {/* Metadata Chips */}

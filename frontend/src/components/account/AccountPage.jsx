@@ -38,7 +38,7 @@ export default function AccountPage({ section = 'overview', reference = null }) 
 
   useDocumentMeta({
     title: section === 'trips' ? 'My trips' : section === 'profile' ? 'Profile' : 'Your account',
-    description: 'Your trip requests, quotations and bookings with Taifer.',
+    description: 'Your trip requests, quotations and bookings with Chaufer.',
     noindex: true,
   });
 

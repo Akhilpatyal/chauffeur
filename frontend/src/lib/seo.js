@@ -56,7 +56,7 @@ function setLink(rel, href) {
 
 /*
  * `title` is the page-specific part; the site name is appended so tabs and
- * search results read "Spiti Valley Expedition — TAIFER …" rather than one of
+ * search results read "Spiti Valley Expedition — CHAUFER …" rather than one of
  * forty identical entries.
  */
 export function useDocumentMeta({

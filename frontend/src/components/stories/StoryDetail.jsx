@@ -168,7 +168,7 @@ export default function StoryDetail({ slug, onPlanTrip }) {
     image: story.image,
     articleSection: story.category,
     author: { '@type': 'Person', name: story.author },
-    publisher: { '@type': 'Organization', name: 'TAIFER — The Great Outdoors' },
+    publisher: { '@type': 'Organization', name: 'CHAUFER — The Great Outdoors' },
     keywords: (story.tags ?? []).join(', '),
   };
 

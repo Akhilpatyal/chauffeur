@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 import { Booking, CLOSED_STATUSES } from '../../models/Booking.js';
 import { VendorAllocation } from '../../models/VendorAllocation.js';
-import { Customer } from '../../models/Customer.js';
 import { recordEvent, fullTimeline } from '../../services/bookingEvents.js';
 import { notFound, badRequest, conflict } from '../../lib/errors.js';
 import { leadScopeFilter } from '../../services/access.js';

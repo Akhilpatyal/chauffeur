@@ -4,6 +4,7 @@ import Logo from '../common/Logo';
 import MobileMenu from './MobileMenu';
 import { cn } from '../../utils/helpers';
 import { navigateTo } from '../../router';
+import { navFromCms } from '../../data/pageContent';
 
 export default function Navbar({ onPlanTripClick, onSearchClick, activePage = 'home' }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,7 +30,23 @@ export default function Navbar({ onPlanTripClick, onSearchClick, activePage = 'h
    * sections — Weekend Escapes went to the destinations grid, which was not
    * even the right content. All three now have real pages.
    */
-  const navLinks = [
+  /*
+   * The CMS answer wins, and this array is the fallback.
+   *
+   * Written this way round on purpose. The navigation is on every screen, so
+   * making it depend on a network call would mean a failed fetch produces a
+   * site with no way to get anywhere — by far the worst failure this feature
+   * could introduce. `navFromCms` returns null until the fetch lands and null
+   * forever if it never does, and the list below is what renders in both
+   * cases.
+   *
+   * The consequence to be aware of: this component does not re-render when
+   * the fetch arrives, so a desk change to the nav shows up on the next
+   * navigation rather than mid-paint. That is the right trade for copy — see
+   * the note in data/pageContent.js — and it is why the nav is also kept in
+   * code rather than only in the CMS.
+   */
+  const navLinks = navFromCms() ?? [
     { name: 'Journeys', path: '/journeys' },
     { name: 'Weekend Escapes', path: '/weekend-escapes' },
     { name: 'Group Tours', path: '/group-tours' },

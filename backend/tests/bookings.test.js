@@ -3,7 +3,6 @@ import { Booking } from '../src/models/Booking.js';
 import { BookingEvent } from '../src/models/BookingEvent.js';
 import { Departure } from '../src/models/Departure.js';
 import { DEFAULT_OPEN_TRIP_SLUGS } from '../src/config/catalogue.js';
-import { Customer } from '../src/models/Customer.js';
 
 /*
  * Reservation requests.

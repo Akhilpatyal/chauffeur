@@ -48,7 +48,7 @@ export default function WhyTaifer() {
 
           {/* Points */}
           <div>
-            <Eyebrow>Why Taifer</Eyebrow>
+            <Eyebrow>Why Chaufer</Eyebrow>
             <h2 className="mt-4 font-display text-[32px] leading-[1.12] text-[#012C18] sm:text-[40px] lg:text-[44px]">
               We don&rsquo;t just sell trips.
               <br />

@@ -5,7 +5,6 @@ import { paginate, pageResult, parseSort } from '../../utils/pagination.js';
 import { enqueue, QUEUE_NAMES, JOB_NAMES } from '../../lib/queue.js';
 import { escapeRegex } from '../content/registry.js';
 import { AdminUser } from '../../models/AdminUser.js';
-import { Team } from '../../models/Team.js';
 import {
   assertCanAccessLead,
   assertWritableFields,

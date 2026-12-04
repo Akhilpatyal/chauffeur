@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowRight, Compass, Heart, Snowflake, Users, Leaf } from 'lucide-react';
 import { feelings } from '../../data/feelings';
+import { sectionFor } from '../../data/pageContent';
 
 export default function TravelByFeeling({ onSelectFeeling }) {
+  const cms = sectionFor('home', 'travelByFeeling');
+
   const [activeIdx, setActiveIdx] = useState(0);
   const currentFeeling = feelings[activeIdx] || feelings[0];
 
@@ -15,12 +18,16 @@ export default function TravelByFeeling({ onSelectFeeling }) {
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
           <span className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#B89A5A] block mb-2">
-            TRAVEL BY FEELING
+            {cms.eyebrow ?? 'TRAVEL BY FEELING'}
           </span>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">
-              Don't choose a destination. <br />
-              <span className="text-[#DDD4C1]">Choose a feeling.</span>
+              {cms.heading ?? (
+                <>
+                  Don't choose a destination. <br />
+                  <span className="text-[#DDD4C1]">Choose a feeling.</span>
+                </>
+              )}
             </h2>
 
             {/* 02 / 05 counter */}

@@ -40,6 +40,7 @@ import { useEffect, useState } from 'react';
 const BASE = import.meta.env.VITE_API_URL || '/api/v1';
 
 import { applyAvailability } from '../data/availability';
+import { applyPages } from '../data/pageContent';
 
 /* Module-level cache: navigating back to a listing should not refetch. */
 const cache = new Map();
@@ -139,6 +140,26 @@ export function warmContentCache(collections = ['journeys', 'weekend-escapes', '
     .catch(() => {
       /* The bundled map stands. Failing to the last known state is better
        * than failing to a blank page, and it fails closed. */
+    });
+
+  /*
+   * Page copy, fetched alongside availability rather than on idle.
+   *
+   * It decides the words in the hero — the first thing on the screen. Letting
+   * it arrive with the idle batch would mean the visitor reads the bundled
+   * headline and then watches it change under them, which looks like a bug
+   * even when every individual word is correct.
+   *
+   * Like availability, a failure here is silent and leaves the compiled-in
+   * copy in place, which is the whole point of the fallback design.
+   */
+  fetch(`${BASE}/page-content`, { headers: { accept: 'application/json' } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((body) => {
+      if (body?.data) applyPages(body.data);
+    })
+    .catch(() => {
+      /* The shipped wording stands. */
     });
 
   const start = () => {

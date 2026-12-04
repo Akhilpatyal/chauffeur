@@ -18,7 +18,7 @@ function layout({ heading, bodyHtml, footerNote }) {
   return `<!doctype html><html><body style="margin:0;padding:24px;background:${BRAND.ivory};font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:${BRAND.ink}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #E3DDCB;border-radius:16px;overflow:hidden">
 <tr><td style="background:${BRAND.forest};padding:20px 28px">
-<div style="color:${BRAND.gold};font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700">Taifer</div>
+<div style="color:${BRAND.gold};font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700">Chaufer</div>
 <div style="color:${BRAND.ivory};font-size:20px;margin-top:4px">${esc(heading)}</div>
 </td></tr>
 <tr><td style="padding:28px">${bodyHtml}</td></tr>
@@ -87,10 +87,10 @@ export function leadCustomerConfirmation(lead) {
 <p style="margin:0 0 14px;font-size:14px;line-height:1.7">Thank you for reaching out. Your enquiry is with a trip planner now, and you will hear back within two working hours.</p>
 ${lead.message ? `<div style="padding:14px;background:${BRAND.ivory};border-radius:10px;font-size:13px;line-height:1.6;color:${BRAND.muted};white-space:pre-wrap"><strong style="color:${BRAND.ink}">What you told us</strong><br><br>${esc(lead.message)}</div>` : ''}
 <p style="margin:18px 0 0;font-size:14px;line-height:1.7">If it is urgent, call us on <a href="tel:+919876543210" style="color:${BRAND.forest}">+91 98765 43210</a> or message us on WhatsApp and we will pick up.</p>
-<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Taifer expedition desk</p>`;
+<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Chaufer expedition desk</p>`;
 
   return {
-    subject: 'We have your enquiry — Taifer',
+    subject: 'We have your enquiry — Chaufer',
     html: layout({
       heading: 'Your enquiry is in',
       bodyHtml: body,
@@ -110,7 +110,7 @@ export function newsletterOptIn({ email, token }) {
 <p style="margin:0;font-size:12px;color:${BRAND.muted};line-height:1.6">If the button does not work, paste this into your browser:<br>${esc(url)}</p>`;
 
   return {
-    subject: 'Confirm your Taifer subscription',
+    subject: 'Confirm your Chaufer subscription',
     html: layout({
       heading: 'One click to confirm',
       bodyHtml: body,
@@ -176,7 +176,7 @@ ${rows([
 ].filter(Boolean))}
 
 <p style="margin:18px 0 0;font-size:14px;line-height:1.7">You can follow progress at any time: <a href="${bookingUrl(booking)}" style="color:${BRAND.forest}">track this request</a>.</p>
-<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Taifer expedition desk</p>`;
+<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Chaufer expedition desk</p>`;
 
   return {
     /* Says "request", not "booking". The subject line is the part most people
@@ -287,7 +287,7 @@ ${
 
 <p style="margin:20px 0 0;font-size:14px;line-height:1.7"><a href="${bookingUrl(booking)}" style="display:inline-block;padding:11px 20px;background:${BRAND.forest};color:#FAF9F5;border-radius:10px;text-decoration:none;font-weight:600">Review and accept</a></p>
 <p style="margin:14px 0 0;font-size:13px;line-height:1.7;color:${BRAND.muted}">Nothing is charged by accepting — it tells us to hold the trip and send payment details.</p>
-<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Taifer expedition desk</p>`;
+<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Chaufer expedition desk</p>`;
 
   return {
     subject: revision
@@ -414,7 +414,7 @@ ${
     : ''
 }
 <p style="margin:18px 0 0;font-size:14px;line-height:1.7"><a href="${bookingUrl(booking)}" style="color:${BRAND.forest}">See your booking</a></p>
-<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Taifer expedition desk</p>`;
+<p style="margin:18px 0 0;font-size:14px">Warmly,<br>The Chaufer expedition desk</p>`;
 
   return {
     subject: `${copy.heading} — ${booking.reference}`,

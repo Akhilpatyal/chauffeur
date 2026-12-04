@@ -3,8 +3,11 @@ import { Star, Quote, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-rea
 import SectionHeading from '../common/SectionHeading';
 import BackgroundAtmosphere from '../common/BackgroundAtmosphere';
 import { testimonials } from '../../data/testimonials';
+import { sectionFor } from '../../data/pageContent';
 
 export default function Testimonials() {
+  const cms = sectionFor('home', 'testimonials');
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const current = testimonials[currentIndex];
 
@@ -26,9 +29,12 @@ export default function Testimonials() {
         <div className="mb-12 sm:mb-16 text-center">
           <SectionHeading
             align="center"
-            eyebrow="VOICES OF CHAUFER"
-            title="Every journey leaves a story."
-            subtitle="Real experiences. Honest reflections. Memories made along the way."
+            eyebrow={cms.eyebrow ?? 'VOICES OF CHAUFER'}
+            title={cms.heading ?? 'Every journey leaves a story.'}
+            subtitle={
+              cms.subheading ??
+              'Real experiences. Honest reflections. Memories made along the way.'
+            }
           />
         </div>
 

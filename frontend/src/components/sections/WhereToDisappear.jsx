@@ -5,8 +5,11 @@ import { navigateTo } from '../../router';
 import { responsiveImage } from '../../lib/images';
 import { AvailabilityTag } from '../common/Availability';
 import { availabilityFor, OPEN } from '../../data/availability';
+import { sectionFor } from '../../data/pageContent';
 
 export default function WhereToDisappear({ onSelectDestination }) {
+  const cms = sectionFor('home', 'whereToDisappear');
+
   /*
    * Looked up by id rather than by array position. The previous version
    * indexed destinations[0], [7], [5] and so on, so adding Bir Billing to the
@@ -43,10 +46,10 @@ export default function WhereToDisappear({ onSelectDestination }) {
 
             <div className="relative z-10">
               <span className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#B89A5A] block mb-1">
-                DESTINATIONS
+                {cms.eyebrow ?? 'DESTINATIONS'}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-4xl font-normal text-[#003B24] leading-tight mb-4">
-                Every direction holds a story.
+                {cms.heading ?? 'Every direction holds a story.'}
               </h2>
 
               {/* Was onSelectDestination(destinations[0]), which opened the

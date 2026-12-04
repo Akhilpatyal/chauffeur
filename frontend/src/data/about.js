@@ -118,7 +118,7 @@ export const communityStats = [
 /* Replace with a real, consented traveler review before launch */
 export const travelerStory = {
   quote:
-    "Taifer didn't just plan a trip for us. They gave us memories we'll tell for a lifetime.",
+    "Chaufer didn't just plan a trip for us. They gave us memories we'll tell for a lifetime.",
   name: 'Rohan & Ananya',
   trip: 'Spiti Valley Travelers',
   rating: 4.9,

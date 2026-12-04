@@ -147,6 +147,7 @@ export default function StoriesPage() {
       </main>
 
       <Newsletter
+        pageSlug="stories"
         variant="forest"
         eyebrow="Monthly trail log"
         title="Get new stories by email"

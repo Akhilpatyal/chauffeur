@@ -1,8 +1,11 @@
 import React from 'react';
 import { Compass, MessageCircle, ArrowRight } from 'lucide-react';
 import MagneticButton from '../common/MagneticButton';
+import { sectionFor } from '../../data/pageContent';
 
 export default function PlanYourEscape({ onOpenTripBuilder }) {
+  const cms = sectionFor('home', 'planYourEscape');
+
   return (
     <section className="relative py-24 sm:py-36 bg-[#012C18] text-[#F4F1E8] overflow-hidden">
       {/* Full-Bleed High Mountain Background */}
@@ -22,22 +25,25 @@ export default function PlanYourEscape({ onOpenTripBuilder }) {
         {/* Eyebrow */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-[#B89A5A] text-xs font-mono font-bold uppercase tracking-[0.25em] mb-6">
           <Compass className="w-3.5 h-3.5" />
-          <span>PLAN MY JOURNEY</span>
+          <span>{cms.eyebrow ?? 'PLAN MY JOURNEY'}</span>
         </div>
 
         {/* Big Headline */}
         <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-[#F4F1E8] font-normal leading-[1.08] tracking-tight mb-6">
-          Not sure where to begin? <br />
-          <span className="font-editorial italic font-light text-[#B89A5A]">
-            Let&rsquo;s find a journey that feels like yours.
-          </span>
+          {cms.heading ?? (
+            <>
+              Not sure where to begin? <br />
+              <span className="font-editorial italic font-light text-[#B89A5A]">
+                Let&rsquo;s find a journey that feels like yours.
+              </span>
+            </>
+          )}
         </h2>
 
         {/* Narrative Copy */}
         <p className="text-base sm:text-xl text-[#DDD4C1]/90 font-light leading-relaxed max-w-2xl mx-auto mb-10">
-          From remote mountain escapes and overland adventures to quiet stays tucked away in
-          nature, we bring together journeys shaped around your interests, pace and sense of
-          discovery.
+          {cms.subheading ??
+            'From remote mountain escapes and overland adventures to quiet stays tucked away in nature, we bring together journeys shaped around your interests, pace and sense of discovery.'}
         </p>
 
         {/* Dual Actions */}

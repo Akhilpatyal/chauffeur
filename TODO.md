@@ -22,12 +22,18 @@
 
 ### Frontend (`frontend/src/components/booking/PaymentModal.jsx` & Account UI)
 - [x] Add `account.bookings.createPaymentOrder` and `account.bookings.verifyPayment` in `frontend/src/lib/account.js`.
-- [x] Build animated `PaymentModal.jsx` powered by `framer-motion` featuring:
+- [x] Build animated `PaymentModal.jsx` featuring:
+  <!-- Corrected: this said "powered by framer-motion". framer-motion is not a
+       dependency of the frontend and PaymentModal does not import it. The
+       transitions are CSS. -->
   - Animated 4-step progress rail (`Review` → `Pay` → `Verify` → `Confirmed!`).
   - Interactive payment method cards (`UPI / QR`, `Card`, `Netbanking`, `Wallets`) with spring transitions and amount selector (`Deposit` vs `Full Balance`).
   - Seamless Razorpay Checkout SDK loader (`https://checkout.razorpay.com/v1/checkout.js`) when live keys are configured, plus a rich interactive sandbox checkout simulation when running locally without keys.
   - Joyful **Confirmed & Celebration** screen with animated confetti particles, mountain pass / boarding-pass summary, transaction ID, and quick navigation.
-- [x] Wire **Pay Now** CTA and animated payment progress bar into `BookingDetail.jsx` (and `QuotationCard.jsx` after accepting a quote).
+- [x] Wire **Pay Now** CTA and animated payment progress bar into `BookingDetail.jsx`.
+  <!-- Corrected: this also claimed QuotationCard.jsx. It has no payment path —
+       accepting a quotation tells the desk to send payment details, which is
+       what its own copy says. Not a defect, just an untrue line here. -->
 
 ---
 
@@ -66,7 +72,7 @@
 
 - [x] Traveller and staff production builds passed. The traveller build reports a Tailwind sourcemap warning.
 - [x] The MongoDB-backed trek integration test passed for assignment, roster visibility, trip prep, closeout and retention.
-- [x] All 267 backend tests across 16 suites passed.
+- [x] All 295 backend tests across 18 suites passed (last run 4 December 2026).
 
 ### Before a live pilot
 

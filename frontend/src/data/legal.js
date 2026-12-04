@@ -13,8 +13,8 @@
  */
 export const legalMeta = {
   lastUpdated: '5 September 2026',
-  company: 'TAIFER — The Great Outdoors',
-  entity: '[[Registered legal entity name, e.g. Taifer Travel Pvt. Ltd.]]',
+  company: 'CHAUFER — The Great Outdoors',
+  entity: '[[Registered legal entity name, e.g. Chaufer Travel Pvt. Ltd.]]',
   registration: '[[CIN / firm registration number]]',
   gstin: '[[GSTIN]]',
   email: 'hello@taifer.com',

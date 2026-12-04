@@ -10,6 +10,11 @@
  * `money` maps to the { amount, display } shape the API expects.
  */
 export const CONTENT_TYPES = [
+  /*
+   * Pages first, because this is the one entry that mirrors the website's own
+   * navigation. The rest are the catalogue the pages display.
+   */
+  { key: 'pages', label: 'Pages', titleField: 'title' },
   { key: 'journeys', label: 'Journeys', titleField: 'title' },
   { key: 'destinations', label: 'Destinations', titleField: 'name' },
   { key: 'group-tours', label: 'Group tours', titleField: 'title' },
@@ -74,6 +79,46 @@ const COMMON_TAIL = [
 ];
 
 export const FIELDS = {
+  /*
+   * A page of the website.
+   *
+   * No availability block and no Featured flag: a page is not a thing you
+   * book and not a thing that appears in a featured rail, so offering either
+   * would be offering a control that does nothing.
+   *
+   * `slug` is not offered either. It is the key the frontend matches on, and
+   * an editor renaming `about` to `about-us` would not move a page, it would
+   * detach one — the route would fall back to its hardcoded copy and the
+   * edited record would become unreachable.
+   */
+  pages: [
+    { name: 'title', label: 'Page name', kind: 'text', required: true, hint: 'Shown in this sidebar and in the admin only' },
+    { name: 'path', label: 'Route', kind: 'text', hint: 'Read-only reference, e.g. /weekend-escapes' },
+    { name: 'navLabel', label: 'Navbar label', kind: 'text', hint: 'Leave empty to keep this page out of the navbar' },
+    { name: 'navOrder', label: 'Navbar position', kind: 'number', hint: 'Lower sits further left' },
+
+    { name: 'hero.eyebrow', label: 'Hero — small label above', kind: 'text' },
+    { name: 'hero.headline', label: 'Hero — headline', kind: 'text' },
+    { name: 'hero.headlineAccent', label: 'Hero — second line', kind: 'text', hint: 'The emphasised line, where the hero has two' },
+    { name: 'hero.subheadline', label: 'Hero — supporting text', kind: 'textarea', rows: 2 },
+    { name: 'hero.ctaLabel', label: 'Hero — button text', kind: 'text' },
+    { name: 'hero.ctaHref', label: 'Hero — button link', kind: 'text' },
+    { name: 'hero.image', label: 'Hero image', kind: 'image', folder: 'pages' },
+    { name: 'hero.imageAlt', label: 'Hero image description', kind: 'text', hint: 'Read aloud by screen readers. Describe the photo.' },
+
+    { name: 'intro', label: 'Intro paragraph', kind: 'textarea', rows: 3 },
+
+    {
+      name: 'sections',
+      label: 'Sections on this page',
+      kind: 'sections',
+      hint: 'Retitle a band or switch it off. Leave a field empty to keep the wording the site ships with.',
+    },
+
+    STATUS_FIELD,
+    { name: 'sortOrder', label: 'Sort order', kind: 'number', hint: 'Lower sorts first' },
+  ],
+
   journeys: [
     { name: 'title', label: 'Title', kind: 'text', required: true },
     { name: 'location', label: 'Location', kind: 'text' },

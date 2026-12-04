@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
+import { sectionFor } from '../../data/pageContent';
 
 export default function WhyUsStorytelling() {
+  const cms = sectionFor('home', 'whyUs');
+
   const [activeStage, setActiveStage] = useState(0);
 
   const pillars = [
@@ -42,11 +45,15 @@ export default function WhyUsStorytelling() {
           <div className="lg:col-span-6 space-y-6">
             <div>
               <span className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#B89A5A] block mb-2">
-                THE CHAUFER DIFFERENCE
+                {cms.eyebrow ?? 'THE CHAUFER DIFFERENCE'}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">
-                Travel is more than getting there. <br />
-                <span className="text-[#DDD4C1]">It&rsquo;s everything along the way.</span>
+                {cms.heading ?? (
+                  <>
+                    Travel is more than getting there. <br />
+                    <span className="text-[#DDD4C1]">It&rsquo;s everything along the way.</span>
+                  </>
+                )}
               </h2>
             </div>
 

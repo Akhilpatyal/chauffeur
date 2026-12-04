@@ -16,6 +16,12 @@ export { Hotel } from './Hotel.js';
 export { Testimonial } from './Testimonial.js';
 export { TeamMember } from './TeamMember.js';
 export { Article } from './Article.js';
+export { Page } from './Page.js';
+
+/* Trek safety and notifications. */
+export { TrekCheckin } from './TrekCheckin.js';
+export { SosAlert, SOS_STATUSES } from './SosAlert.js';
+export { PushSubscription } from './PushSubscription.js';
 export { CONTENT_STATUSES } from './contentBase.js';
 
 /* Observability. */

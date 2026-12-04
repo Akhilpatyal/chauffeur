@@ -130,7 +130,11 @@ export const destinations = [
     temperature: "16°C / 4°C",
     rating: 4.93,
     reviewsCount: 610,
-    image: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1600&q=85",
+    /* Was photo-1588668214407, which is Mount Bromo — a volcano in East Java
+       filed under Himachal Pradesh. This replacement was downloaded and
+       checked: Manali town below the snow line, with the Dhauladhar behind
+       it. Still stock, and still wants a photograph of your own. */
+    image: "https://images.unsplash.com/photo-1597167231350-d057a45dc868?auto=format&fit=crop&w=1600&q=85",
     aspectRatio: "wide",
     badge: "Classic Haven",
     tags: ["Cedar Trails", "Cottages", "Riverside", "Valley Walks"],

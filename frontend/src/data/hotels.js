@@ -1,7 +1,7 @@
 const photo = (id, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
 
-/* Editor's picks shown in the "TAIFER RECOMMENDS" rail */
+/* Editor's picks shown in the "CHAUFER RECOMMENDS" rail */
 export const featuredStays = [
   {
     id: 'himalayan',
@@ -15,7 +15,7 @@ export const featuredStays = [
     type: 'Boutique Stay',
     star: 5,
     amenities: ['Mountain View', 'Breakfast'],
-    highlight: 'TAIFER PICK',
+    highlight: 'CHAUFER PICK',
     highlightTone: 'gold',
     freeCancellation: false,
     image: photo('1544984243-ec57ea16fe25'),

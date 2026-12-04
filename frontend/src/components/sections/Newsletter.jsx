@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { cn } from '../../utils/helpers';
 import { subscribeNewsletter, idempotencyKey } from '../../lib/api';
+import { sectionFor } from '../../data/pageContent';
 
 const subscriberAvatars = [
   'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80',
@@ -21,6 +22,21 @@ const subscriberAvatars = [
  */
 export default function Newsletter({
   variant = 'ivory',
+  /*
+   * Which page's CMS record this band's copy comes from.
+   *
+   * This component appears on nine pages, and the props below are the shipped
+   * wording for whichever one it is standing on. A CMS override is scoped to a
+   * page, so without this every page would inherit the homepage's edit. Pages
+   * with no `newsletter` band in config/pages.js simply get no override, which
+   * is the same as not being edited.
+   *
+   * Defaults to null — no page — rather than to 'home', so a caller that has
+   * not thought about it renders its shipped copy instead of silently
+   * inheriting somebody else's edit. Trip and story detail pages have no CMS
+   * record at all and that is the correct answer for them.
+   */
+  pageSlug = null,
   eyebrow = 'THE CHAUFER LETTER',
   title = 'A little more world, in your inbox.',
   subtitle = 'Travel inspiration, remarkable places and stories worth discovering. Delivered once a month.',
@@ -30,6 +46,20 @@ export default function Newsletter({
   note = 'One thoughtful email each month. No clutter. Unsubscribe anytime.',
   showAvatars = false,
 }) {
+  /*
+   * The override beats the props, not the other way round.
+   *
+   * A caller passing `title` is supplying shipped copy — the same category as
+   * the defaults above — so a desk edit has to win over it, or editing the
+   * newsletter band on the stories page would appear to do nothing.
+   */
+  const cms = sectionFor(pageSlug, 'newsletter');
+  const copy = {
+    eyebrow: cms.eyebrow ?? eyebrow,
+    title: cms.heading ?? title,
+    subtitle: cms.subheading ?? subtitle,
+  };
+
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [alreadySubscribed, setAlreadySubscribed] = useState(false);
@@ -81,7 +111,7 @@ export default function Newsletter({
                 'text-[#B89A5A]'
               )}
             >
-              {eyebrow}
+              {copy.eyebrow}
             </span>
             <h2
               className={cn(
@@ -89,7 +119,7 @@ export default function Newsletter({
                 isForest ? 'text-[#F4F1E8]' : 'text-[#003B24]'
               )}
             >
-              {title}
+              {copy.title}
             </h2>
             <p
               className={cn(
@@ -97,7 +127,7 @@ export default function Newsletter({
                 isForest ? 'text-[#DDD4C1]/70' : 'text-[#003B24]/70'
               )}
             >
-              {subtitle}
+              {copy.subtitle}
             </p>
           </div>
 

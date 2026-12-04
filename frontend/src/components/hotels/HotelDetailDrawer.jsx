@@ -47,7 +47,7 @@ export default function HotelDetailDrawer({ stay, onClose, onEnquire }) {
 
         <div className="p-7">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#B89A5A]">
-            Taifer Curated Stay
+            Chaufer Curated Stay
           </p>
           <h2 className="mt-2 font-display text-[34px] leading-tight text-[#012C18]">
             {stay.name}

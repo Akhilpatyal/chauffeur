@@ -66,7 +66,7 @@ export default function AuthPage({ mode = 'signin' }) {
 
   useDocumentMeta({
     title: isRegister ? 'Create an account' : 'Sign in',
-    description: 'Track your trip requests, quotations and bookings with Taifer.',
+    description: 'Track your trip requests, quotations and bookings with Chaufer.',
     /* Not a page search engines should index or rank. */
     noindex: true,
   });

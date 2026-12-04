@@ -135,7 +135,7 @@ export default function PaymentModal({ booking, onClose, onSuccess }) {
           key: order.keyId,
           amount: order.amount,
           currency: order.currency,
-          name: 'Taifer',
+          name: 'Chaufer',
           description: `${order.tripTitle} (${order.bookingReference})`,
           order_id: order.orderId,
           prefill: order.prefill,

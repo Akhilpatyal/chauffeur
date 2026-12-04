@@ -13,11 +13,11 @@ async function swaggerPlugin(fastify) {
     openapi: {
       openapi: '3.1.0',
       info: {
-        title: 'Taifer API',
+        title: 'Chaufer API',
         description:
-          'Lead capture, public content and admin operations for the Taifer travel platform.',
+          'Lead capture, public content and admin operations for the Chaufer travel platform.',
         version: '1.0.0',
-        contact: { name: 'Taifer engineering', email: 'hello@taifer.com' },
+        contact: { name: 'Chaufer engineering', email: 'hello@taifer.com' },
       },
       servers: [
         { url: env.API_PUBLIC_URL, description: env.NODE_ENV },

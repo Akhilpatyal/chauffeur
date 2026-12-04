@@ -1,8 +1,11 @@
 import React from 'react';
 import { Star, Quote } from 'lucide-react';
 import { testimonials } from '../../data/testimonials';
+import { sectionFor } from '../../data/pageContent';
 
 export default function CommunityStories({ onWatchStories }) {
+  const cms = sectionFor('home', 'communityStories');
+
   const featured = testimonials[0];
 
   return (
@@ -54,7 +57,9 @@ export default function CommunityStories({ onWatchStories }) {
               </div>
               <div>
                 <p className="text-xs font-bold text-[#003B24] font-sans">+120 more</p>
-                <p className="text-[11px] text-[#003B24]/60 font-sans">THE GREAT OUTDOORS COMMUNITY</p>
+                <p className="text-[11px] text-[#003B24]/60 font-sans">
+                  {cms.eyebrow ?? 'THE GREAT OUTDOORS COMMUNITY'}
+                </p>
               </div>
             </div>
           </div>
@@ -72,7 +77,9 @@ export default function CommunityStories({ onWatchStories }) {
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
                 <div>
                   <p className="text-xs font-mono text-[#B89A5A]">500+ TRAIL STORIES SHARED</p>
-                  <p className="font-display text-lg text-white">People of the Journey</p>
+                  <p className="font-display text-lg text-white">
+                    {cms.heading ?? 'People of the Journey'}
+                  </p>
                 </div>
                 <button className="px-4 py-2 rounded-xl bg-white/20 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wide border border-white/30 hover:bg-white/30 transition-colors cursor-pointer">
                   Watch Reel →

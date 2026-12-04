@@ -128,7 +128,7 @@ export async function createOrderForBooking({ bookingId, customerId, purpose, me
     currency,
     purpose,
     bookingReference: booking.reference,
-    tripTitle: booking.trip?.title ?? 'Taifer Journey',
+    tripTitle: booking.trip?.title ?? 'Chaufer Journey',
     prefill: {
       name: booking.contact?.name || customer?.name || '',
       email: booking.contact?.email || customer?.email || '',

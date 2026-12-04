@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
+import { sectionFor } from '../../data/pageContent';
 
 /*
  * What travelling with us is like, in three parts.
@@ -41,6 +42,8 @@ const PILLARS = [
 ];
 
 export default function TrustStats() {
+  const cms = sectionFor('home', 'trustStats');
+
   return (
     <section
       aria-labelledby="chaufer-experience-heading"
@@ -53,7 +56,7 @@ export default function TrustStats() {
             id="chaufer-experience-heading"
             className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-[#B89A5A]"
           >
-            The Chaufer Experience
+            {cms.heading ?? 'The Chaufer Experience'}
           </h2>
         </div>
 

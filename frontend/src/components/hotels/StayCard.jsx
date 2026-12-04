@@ -4,7 +4,7 @@ import { cn } from '../../utils/helpers';
 import { AmenityChip, money } from './hotelUi';
 import { responsiveImage } from '../../lib/images';
 
-/* Compact hero-style card used in the "Taifer Recommends" rail */
+/* Compact hero-style card used in the "Chaufer Recommends" rail */
 export function RecommendedCard({ stay, favorite, onToggleFavorite, onOpen }) {
   return (
     <article className="group relative h-[218px] overflow-hidden rounded-2xl">

@@ -3,6 +3,7 @@ import { navigateTo } from '../../router';
 import { ShieldCheck, Sparkles } from 'lucide-react';
 import SearchBar from '../navigation/SearchBar';
 import Photo from '../common/Photo';
+import { heroFor } from '../../data/pageContent';
 
 const slides = ['banner1', 'banner2', 'banner3'];
 
@@ -46,6 +47,7 @@ const HERO_TABS = [
 
 export default function HeroSection({ onSearchSubmit }) {
   const [activeSlide, setActiveSlide] = useState(0);
+  const hero = heroFor('home');
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -99,11 +101,21 @@ export default function HeroSection({ onSearchSubmit }) {
             <ShieldCheck className="mx-auto mb-2 h-4 w-4 text-[#ffd85d]" /><p className="text-sm font-bold">Guided by</p><p className="text-sm font-bold">Locals</p><p className="mt-1 text-[10px] leading-relaxed text-white/75">Discover places through the eyes of those who call them home, know their hidden paths and share stories no map can tell.</p>
           </div>
 
+          {/*
+            The two hero lines and the strap, overridable from the CMS.
+
+            The defaults stay here, inline, rather than moving into the data
+            layer: this is the only place that knows the first line renders in
+            Caveat at 7xl and the second in Oswald at 8.5rem, and a headline
+            living somewhere else would eventually be written by somebody who
+            could not see what it has to fit into. `??` keeps the shipped words
+            one keystroke away from the markup that styles them.
+           */}
           <div className="relative">
-            <p className="relative z-10 -mb-2 text-5xl leading-none text-white drop-shadow-md sm:-mb-4 sm:text-7xl" style={{ fontFamily: "'Caveat', cursive", fontWeight: 500 }}>Beyond the</p>
-            <h1 className="relative z-0 font-light uppercase leading-[.83] text-[#e7fbff] drop-shadow-lg" style={{ fontFamily: "'Oswald', 'Arial Narrow', sans-serif", fontSize: 'clamp(3.75rem, 9.2vw, 8.5rem)', letterSpacing: '-.055em' }}>ORDINARY</h1>
+            <p className="relative z-10 -mb-2 text-5xl leading-none text-white drop-shadow-md sm:-mb-4 sm:text-7xl" style={{ fontFamily: "'Caveat', cursive", fontWeight: 500 }}>{hero.headline ?? 'Beyond the'}</p>
+            <h1 className="relative z-0 font-light uppercase leading-[.83] text-[#e7fbff] drop-shadow-lg" style={{ fontFamily: "'Oswald', 'Arial Narrow', sans-serif", fontSize: 'clamp(3.75rem, 9.2vw, 8.5rem)', letterSpacing: '-.055em' }}>{hero.headlineAccent ?? 'ORDINARY'}</h1>
           </div>
-          <p className="mt-5 max-w-xs text-sm font-medium leading-relaxed text-white/90 sm:max-w-md sm:text-base">Go far enough to see the world differently and yourself a little clearer.</p>
+          <p className="mt-5 max-w-xs text-sm font-medium leading-relaxed text-white/90 sm:max-w-md sm:text-base">{hero.subheadline ?? 'Go far enough to see the world differently and yourself a little clearer.'}</p>
 
           <div className="mt-6 flex rounded-full border border-white/20 bg-[#258198]/75 p-1.5 text-xs font-semibold shadow-xl backdrop-blur-sm sm:mt-7 sm:text-sm">
             {HERO_TABS.map((item, index) => <button key={item.label} type="button" onClick={() => navigateTo(item.path)} className={`rounded-full px-3 py-2.5 transition-colors sm:px-7 ${index === 0 ? 'bg-[#04354e] text-white shadow-md' : 'text-white/85 hover:bg-white/10'}`}>{item.label}</button>)}

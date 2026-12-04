@@ -151,7 +151,7 @@ export const journalArticles = [
         type: 'quote',
         text:
           'Drink before you are thirsty, eat before you are hungry, and put the layer on before you are cold. At altitude, catching up is much harder than staying ahead.',
-        attribution: 'Standard briefing on every Taifer trek',
+        attribution: 'Standard briefing on every Chaufer trek',
       },
       { type: 'heading', text: 'Know the three symptoms that end a trek' },
       {

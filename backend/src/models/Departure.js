@@ -99,6 +99,47 @@ const departureSchema = new Schema(
         attendance: Number,
         completed: Boolean,
         issue: Boolean,
+
+        /*
+         * The points on the route where the guide is expected to check in.
+         *
+         * This is the schedule the missed-checkin alarm compares against, and
+         * it is the whole reason the alarm can exist: without an expected time
+         * there is nothing to be late for, and "we have not heard from the
+         * guide" is indistinguishable from "the guide has nothing to report".
+         *
+         * Set by operations when they publish a departure, because only they
+         * know the route and the realistic timings. A departure with no
+         * waypoints simply has no alarm — which is the correct behaviour for a
+         * day trip, and the reason this is not required.
+         */
+        waypoints: {
+          type: [
+            new Schema(
+              {
+                key: { type: String, required: true, trim: true, maxlength: 60 },
+                label: { type: String, required: true, trim: true, maxlength: 160 },
+                /* Absolute, not an offset from the start. A departure can be
+                 * delayed at the trailhead and the desk re-publishing real
+                 * times is more honest than arithmetic on a start time that
+                 * turned out to be wrong. */
+                dueAt: { type: Date, required: true },
+                /*
+                 * Set by the sweeper once it has raised the alarm for this
+                 * waypoint.
+                 *
+                 * Without it the sweep would alert every five minutes for as
+                 * long as the check-in stayed missing, which is how an on-call
+                 * phone gets silenced. Idempotence here is the difference
+                 * between an alarm and a nuisance.
+                 */
+                alertedAt: { type: Date, default: null },
+              },
+              { _id: false },
+            ),
+          ],
+          default: undefined,
+        },
       }, { _id: false }),
       select: false,
     },

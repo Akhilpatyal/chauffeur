@@ -32,10 +32,6 @@ import { normaliseReference } from '../../services/bookingReference.js';
  * version 2; the read-then-write below is only there to pick the number.
  */
 
-/* Terminal for the purposes of superseding: these are versions whose outcome
- * is already recorded, so a new draft must not disturb them. */
-const SETTLED = new Set(['accepted', 'declined', 'superseded', 'expired']);
-
 const DEFAULT_VALID_DAYS = 7;
 
 function assertOpen(booking) {

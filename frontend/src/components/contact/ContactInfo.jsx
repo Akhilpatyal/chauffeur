@@ -97,7 +97,7 @@ function OfficeMap() {
         aria-hidden="true"
         className="pointer-events-none absolute left-[55%] top-[43%] text-[12px] font-bold text-[#012C18]"
       >
-        Taifer Desk
+        Chaufer Desk
       </span>
     </div>
   );

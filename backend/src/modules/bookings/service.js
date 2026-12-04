@@ -46,7 +46,7 @@ function buildPreferences(input = {}) {
  * one. The unique index is the real guarantee — the lookup below just avoids
  * relying on an error path for the common case.
  */
-export async function createBooking({ customerId, body, requestMeta = {} }) {
+export async function createBooking({ customerId, body, requestMeta: _requestMeta = {} }) {
   const customer = await Customer.findById(customerId);
   if (!customer) throw notFound('Account');
 

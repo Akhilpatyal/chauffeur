@@ -1,6 +1,7 @@
 import { Lead } from '../models/Lead.js';
 import { NewsletterSubscriber } from '../models/NewsletterSubscriber.js';
 import { env } from '../config/env.js';
+import { notifyTopic } from './push.js';
 import { logger } from '../config/logger.js';
 import { JOB_NAMES } from '../lib/queue.js';
 import { Booking } from '../models/Booking.js';
@@ -220,9 +221,32 @@ async function handleBookingRequestCustomer({ bookingId }) {
 async function handleBookingRequestAdmin({ bookingId }) {
   const booking = await Booking.findById(bookingId).lean();
   if (!booking) return;
-  if (!env.LEAD_ALERT_EMAILS?.length) return;
 
   const customer = await Customer.findById(booking.customer).lean();
+
+  /*
+   * Push first, and outside the email guard.
+   *
+   * The early return on LEAD_ALERT_EMAILS used to end this function, which
+   * meant that with no alert address configured nothing told anybody a booking
+   * had arrived. Push does not depend on that address, so it runs before the
+   * check — a desk with notifications on should hear about a booking whether
+   * or not somebody has set up the mailing list.
+   *
+   * Nothing here can fail the job: `notifyTopic` returns a count and does not
+   * throw, and the catch is belt and braces. A booking has already been taken
+   * at this point and a notification problem must not send it back through six
+   * retries.
+   */
+  await notifyTopic('booking.created', {
+    title: 'New booking request',
+    body: `${customer?.name ?? 'A customer'} — ${booking.trip?.title ?? booking.trip?.slug ?? 'custom trip'}`,
+    url: '/reservations',
+    data: { reference: booking.reference },
+  }).catch(() => {});
+
+  if (!env.LEAD_ALERT_EMAILS?.length) return;
+
   const { subject, html } = bookingRequestAdminAlert(booking, customer);
   await sendEmail({ to: env.LEAD_ALERT_EMAILS, subject, html });
 }

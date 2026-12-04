@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { validate, docSchema } from '../../lib/validate.js';
+import { validate } from '../../lib/validate.js';
 import { Departure } from '../../models/Departure.js';
 import { perAddressKey } from '../../lib/rateLimitKeys.js';
 

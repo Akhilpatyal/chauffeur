@@ -64,7 +64,7 @@ export default function AboutPage({ onPlanTrip, onExploreJourneys, onWatchStory 
       {/* 6. Our story timeline */}
       <OurStoryTimeline />
 
-      {/* 7. Why Taifer */}
+      {/* 7. Why Chaufer */}
       <WhyTaifer />
 
       {/* 8. The team */}

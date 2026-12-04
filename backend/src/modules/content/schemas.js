@@ -7,6 +7,9 @@ const text = (max) =>
   z.string().max(max).transform((value) => stripTags(value));
 const optText = (max) => text(max).optional();
 const list = (max = 60) => z.array(text(max)).max(60).optional();
+/* Optional, and explicitly nullable: used where clearing a field back to the
+ * frontend's built-in copy is a meaningful edit rather than a no-op. */
+const optNullText = (max) => text(max).nullable().optional();
 
 /* Money arrives either pre-formatted ("Rs 14,999") or numeric. Both are kept:
  * the number drives filtering and sorting, the string preserves the exact
@@ -226,6 +229,57 @@ export const articleWrite = z.object({
   dateLabel: optText(60),
   image: optUrl,
   tags: list(60),
+});
+
+/*
+ * A page of the website.
+ *
+ * Everything is optional, including the sections, because the admin sends a
+ * partial update and because every field falls back to the copy compiled into
+ * the frontend bundle. There is no required headline: a page record with an
+ * empty hero is a page rendering its hardcoded hero, which is the intended
+ * resting state for a page nobody has edited yet.
+ *
+ * Nullable as well as optional throughout: clearing a headline back to the
+ * built-in one is a real edit, and `undefined` would leave the old value in
+ * place — the editor would appear to save and change nothing.
+ */
+const pageSection = z.object({
+  /* Required, and the only required field here: a section without a key
+   * cannot be matched to anything the frontend renders, so accepting one
+   * would silently discard the editor's work. */
+  key: z.string().trim().min(1).max(60),
+  label: optText(120),
+  eyebrow: optNullText(120),
+  heading: optNullText(240),
+  subheading: optNullText(600),
+  ctaLabel: optNullText(80),
+  visible: z.boolean().optional(),
+});
+
+export const pageWrite = z.object({
+  ...baseWrite,
+  title: text(160),
+  path: optNullText(160),
+  navLabel: optNullText(60),
+  navOrder: z.coerce.number().int().optional(),
+  hero: z
+    .object({
+      eyebrow: optNullText(120),
+      headline: optNullText(240),
+      headlineAccent: optNullText(240),
+      subheadline: optNullText(800),
+      ctaLabel: optNullText(80),
+      ctaHref: optNullText(300),
+      image: optNullText(600),
+      imageAlt: optNullText(300),
+    })
+    .partial()
+    .optional(),
+  intro: optNullText(2000),
+  /* Capped so a malformed or hostile payload cannot grow one document
+   * without bound. No page we render comes close to 40 bands. */
+  sections: z.array(pageSection).max(40).optional(),
 });
 
 /* Query schema shared by every public listing. */

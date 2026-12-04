@@ -33,6 +33,7 @@ export const JOB_NAMES = {
   newsletterWelcome: 'newsletter.welcome',
   sweepOutbox: 'maintenance.sweep-outbox',
   retention: 'maintenance.retention',
+  trekCheckinSweep: 'maintenance.trek-checkin-sweep',
 };
 
 /* Exponential backoff with a long tail: a provider outage of ~30 min is
@@ -108,6 +109,23 @@ export async function scheduleRepeatableJobs() {
     JOB_NAMES.retention,
     {},
     { repeat: { pattern: '30 3 * * *' }, jobId: 'repeat:retention' },
+  );
+  /*
+   * Every ten minutes, and the interval is a safety trade rather than a
+   * guess.
+   *
+   * The grace period (TREK_CHECKIN_GRACE_MINUTES, 45 by default) is what
+   * decides how late a group has to be before anyone is told; this only
+   * decides how long after that the desk hears. Ten minutes means a worst
+   * case of 55, which is the resolution that matters when somebody is
+   * overdue on a ridge. Running it every minute would not improve that
+   * materially and would scan every live departure sixty times an hour for
+   * nothing.
+   */
+  await queue.add(
+    JOB_NAMES.trekCheckinSweep,
+    {},
+    { repeat: { pattern: '*/10 * * * *' }, jobId: 'repeat:trek-checkin-sweep' },
   );
   logger.info('repeatable maintenance jobs scheduled');
   return true;

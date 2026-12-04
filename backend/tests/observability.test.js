@@ -33,7 +33,12 @@ let session;
  * a 500. A test asserting on the row has to let the microtask queue drain,
  * which is the honest shape of the code rather than a flaw in it.
  */
-const settle = (ms = 150) => new Promise((resolve) => setTimeout(resolve, ms));
+const settle = (ms = 150) =>
+  new Promise((resolve) => {
+    /* Braces, not a concise arrow: returning setTimeout's handle out of a
+     * promise executor is a no-op that lint rightly flags. */
+    setTimeout(resolve, ms);
+  });
 
 beforeAll(async () => {
   app = await startTestApp({

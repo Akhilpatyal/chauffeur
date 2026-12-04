@@ -54,7 +54,7 @@ export default function CommunitySection({ onJoinCommunity }) {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
           {/* Copy */}
           <div className="community-copy">
-            <Eyebrow tone="gold">The Taifer Community</Eyebrow>
+            <Eyebrow tone="gold">The Chaufer Community</Eyebrow>
             <h2 className="mt-4 font-display text-[30px] uppercase leading-[1.14] text-[#F4F1E8] sm:text-[38px] lg:text-[44px]">
               More than a travel company.
               <br />
@@ -84,7 +84,7 @@ export default function CommunitySection({ onJoinCommunity }) {
               onClick={onJoinCommunity}
               className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#B89A5A] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#012C18] transition-colors hover:bg-[#A88849]"
             >
-              Join The Taifer Community
+              Join The Chaufer Community
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>

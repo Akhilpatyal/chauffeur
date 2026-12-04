@@ -1,7 +1,15 @@
 /*
  * Contact page content.
- * Phone, email and address are the same details the footer uses - update both
- * if they change.
+ *
+ * `contactDetails` is the single source for the phone number, email address
+ * and WhatsApp link: the contact page and the footer both read it, so a change
+ * here reaches every visible copy of those details. The ones that live outside
+ * this bundle still need changing by hand -- data/legal.js, index.html's
+ * structured data, and the backend's EMAIL_FROM / EMAIL_REPLY_TO.
+ *
+ * The address below is still on the taifer.com domain, which is deliberate:
+ * advertising a mailbox nobody has confirmed receives mail is worse than
+ * showing an old one that does.
  */
 export const contactDetails = {
   phone: '+91 98765 43210',
@@ -10,7 +18,7 @@ export const contactDetails = {
   whatsappHref: 'https://wa.me/919876543210',
   email: 'hello@taifer.com',
   emailHref: 'mailto:hello@taifer.com',
-  addressLines: ['Taifer — The Great Outdoors', 'Mall Road, Manali', 'Himachal Pradesh 175131'],
+  addressLines: ['Chaufer — The Great Outdoors', 'Mall Road, Manali', 'Himachal Pradesh 175131'],
   mapsHref: 'https://maps.google.com/?q=Mall+Road+Manali+Himachal+Pradesh',
 };
 
