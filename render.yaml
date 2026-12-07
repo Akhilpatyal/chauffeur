@@ -1,0 +1,252 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# ─── CHAUFER ON RENDER ────────────────────────────────────────────────────────
+#
+# Three services, all built from backend/Dockerfile:
+#
+#   chaufer-keyvalue  Redis-compatible store. Rate limiting and the BullMQ queue.
+#   chaufer-api       The Fastify API.
+#   chaufer-worker    The queue consumer. Same image, different command.
+#
+# NOT here, deliberately:
+#
+#   MongoDB   Render has no managed MongoDB. Use Atlas — the code uses
+#             transactions, which need a replica set, and every Atlas cluster
+#             is one. Set MONGODB_URI in the dashboard.
+#   Frontend  frontend/ and backend/admin/ are static sites and belong on
+#             Cloudflare Pages. frontend/public/_redirects is already written
+#             for Pages.
+#   Images    Cloudflare R2, via the S3_* variables. No code change: storage.js
+#             already speaks S3 with a configurable endpoint.
+#
+# To use: Render Dashboard → New → Blueprint, point it at this repo. Every
+# variable marked `sync: false` below is prompted for on first deploy. Validate
+# changes locally first with `render blueprints validate render.yaml`.
+#
+# ─── WHY THE WORKER IS NOT OPTIONAL ───────────────────────────────────────────
+#
+# It is tempting to save $7 by running one service. Do not. The worker holds
+# the repeatable jobs: the outbox every 5 minutes (booking and enquiry email),
+# retention at 03:30, and the overdue trek check-in sweep every 10 minutes.
+# That last one is a safety alarm — it is what notices a guide has *not*
+# checked in. Without the worker the API still answers and still takes
+# bookings, so nothing looks broken while no email sends and no alarm fires.
+
+envVarGroups:
+  # One group, shared by both services, because they must agree.
+  #
+  # FIELD_ENCRYPTION_KEY in particular: the API writes encrypted fields and the
+  # worker reads them. Generating the key per-service would mean two different
+  # keys and a worker that cannot decrypt anything the API stored. A shared
+  # group is the fix; it is not a tidiness preference.
+  - name: chaufer-shared
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+
+      # ─── the four things only you know ──────────────────────────────────
+      #
+      # `sync: false` means "prompt me in the dashboard". These are prompted
+      # once, on first deploy.
+
+      # mongodb+srv://…  from Atlas. Use a user scoped to this database only.
+      - key: MONGODB_URI
+        sync: false
+
+      # https://api.chaufer.com — used in emails and the OpenAPI doc links.
+      - key: API_PUBLIC_URL
+        sync: false
+      # https://chaufer.com — where links in customer email point.
+      - key: SITE_PUBLIC_URL
+        sync: false
+
+      # Comma-separated, no spaces, no "*". Boot refuses production without it:
+      #   https://chaufer.com,https://admin.chaufer.com
+      - key: CORS_ORIGINS
+        sync: false
+
+      # ─── cookies ────────────────────────────────────────────────────────
+      #
+      # EMPTY until you have a real domain. Then `.chaufer.com`, with the
+      # leading dot. Both halves of that matter:
+      #
+      # Empty now, because `.onrender.com` is a public suffix and a browser
+      # refuses to let a site set a cookie on one. Putting it in would break
+      # sign-in harder than leaving it out.
+      #
+      # The leading dot later, because the customer CSRF cookie is read by
+      # script on the frontend origin, and script on chaufer.com cannot read a
+      # cookie owned by api.chaufer.com. Without the dot, sign-out and token
+      # refresh fail with a CSRF error.
+      #
+      # Until a shared apex domain exists, the frontend and API are different
+      # sites — *.pages.dev and *.onrender.com are both on the Public Suffix
+      # List — so the SameSite=Lax session cookie is never sent back. Expect
+      # to be signed out on reload. That is the known cost of phase one, not a
+      # misconfiguration. See DEPLOYMENT.md section 2.
+      - key: COOKIE_DOMAIN
+        value: ""
+
+      # ─── secrets Render generates ───────────────────────────────────────
+      #
+      # base64-encoded 256 bits each: comfortably over the 32-character
+      # production minimum, and exactly the 32 bytes FIELD_ENCRYPTION_KEY
+      # requires after base64-decoding.
+      #
+      # The four JWT secrets must differ from each other — boot checks — which
+      # independent generation gives us.
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_CUSTOMER_SECRET
+        generateValue: true
+      - key: JWT_CUSTOMER_REFRESH_SECRET
+        generateValue: true
+      - key: COOKIE_SECRET
+        generateValue: true
+      # Rotating this makes every already-encrypted field unreadable. There is
+      # no recovery. Generated once, then left alone.
+      - key: FIELD_ENCRYPTION_KEY
+        generateValue: true
+
+      # ─── email ──────────────────────────────────────────────────────────
+      - key: EMAIL_PROVIDER
+        value: smtp
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      # A Gmail App Password, not the account password.
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_REPLY_TO
+        sync: false
+      # Who hears about a new booking. Without it the push notification still
+      # fires, but nothing lands in an inbox.
+      - key: LEAD_ALERT_EMAILS
+        sync: false
+
+      # ─── images: Cloudflare R2 ──────────────────────────────────────────
+      - key: S3_ENDPOINT
+        sync: false # https://<account-id>.r2.cloudflarestorage.com
+      - key: S3_REGION
+        value: auto # R2's convention
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      # Quoted: the blueprint schema accepts a string or a number here, never a
+      # YAML boolean.
+      - key: S3_FORCE_PATH_STYLE
+        value: "true"
+      # The public URL the bucket is served from — a custom domain on the R2
+      # bucket, e.g. https://media.chaufer.com. This string is what gets
+      # written into content records, so changing it later rewrites nothing
+      # that is already stored.
+      - key: S3_PUBLIC_BASE_URL
+        sync: false
+
+      # ─── payments ───────────────────────────────────────────────────────
+      #
+      # Until these are set the API boots fine and the payment endpoints
+      # return a clear "not configured" rather than pretending.
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+
+      # ─── web push ───────────────────────────────────────────────────────
+      #
+      # `npx web-push generate-vapid-keys`. NEVER rotate these once a browser
+      # has subscribed: each subscription is cryptographically bound to the
+      # keypair, and a new pair silently orphans every one of them.
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false # mailto:<a real address you monitor>
+
+      # ─── operational ────────────────────────────────────────────────────
+      # How late a trek check-in may be before the desk is told.
+      - key: TREK_CHECKIN_GRACE_MINUTES
+        value: 45
+      - key: MONGODB_MAX_POOL_SIZE
+        value: 10
+
+services:
+  # ─── Redis-compatible store ────────────────────────────────────────────────
+  - type: keyvalue
+    name: chaufer-keyvalue
+    region: singapore
+    plan: starter
+    # No public access. Both consumers are Render services in the same region,
+    # so they reach it over the private network.
+    ipAllowList: []
+    # NOT the allkeys-lru default.
+    #
+    # BullMQ keeps jobs in Redis. An evicting policy deletes queued jobs under
+    # memory pressure, which here means a booking confirmation that is never
+    # sent, with no error anywhere — the job simply stops existing. noeviction
+    # refuses the write instead, which is loud and recoverable.
+    maxmemoryPolicy: noeviction
+    # Survive a restart. The free plan has no persistence at all, which is why
+    # this is on `starter`.
+    persistenceMode: journal-snapshot
+
+  # ─── the API ───────────────────────────────────────────────────────────────
+  - type: web
+    name: chaufer-api
+    runtime: docker
+    region: singapore # closest to Indian customers of the five on offer
+    plan: starter
+    # Paths are relative to rootDir, so Dockerfile and context are both found
+    # at backend/ without naming them.
+    rootDir: backend
+    # /ready checks MongoDB. An instance that cannot reach Atlas is drained
+    # rather than left serving errors. /health is liveness only — do not point
+    # the health check at it, or a database outage reads as healthy.
+    healthCheckPath: /ready
+    autoDeploy: true
+    envVars:
+      - fromGroup: chaufer-shared
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: chaufer-keyvalue
+          property: connectionString
+      - key: REDIS_KEY_PREFIX
+        value: chaufer
+
+  # ─── the queue consumer ────────────────────────────────────────────────────
+  - type: worker
+    name: chaufer-worker
+    runtime: docker
+    region: singapore # must match: the private network is per-region
+    plan: starter
+    rootDir: backend
+    # Same image as the API, so the two can never drift apart in version. Only
+    # the command differs — which is exactly what the Dockerfile's closing
+    # comment anticipates.
+    dockerCommand: node src/workers/index.js
+    autoDeploy: true
+    envVars:
+      - fromGroup: chaufer-shared
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: chaufer-keyvalue
+          property: connectionString
+      - key: REDIS_KEY_PREFIX
+        value: chaufer
